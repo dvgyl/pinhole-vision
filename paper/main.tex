@@ -1,0 +1,182 @@
+\documentclass[aps,prapplied,reprint,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\input{numbers.tex}
+\input{numbers_extra.tex}
+
+\newcommand{\head}[1]{\textit{#1.---}}
+\newcommand{\OTF}{\mathrm{OTF}}
+\newcommand{\smin}{s_{\min}}
+\newcommand{\sphi}{\bar{s}_{\phi}}
+\newcommand{\sT}{\bar{s}_{T}}
+\newcommand{\dM}{\Delta M}
+\newcommand{\cdm}{\,\mathrm{cd/m^2}}
+
+\begin{document}
+
+\title{Certified bounds on phase-only pupils show when absorbing light extends depth of focus}
+
+\author{Dev D. Goyal}
+\email{dvgyl@outlook.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0009-9132-744X}{0009-0009-9132-744X}}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+A phase mask extends the depth of focus of a lens while keeping all incident photons, whereas a pinhole extends depth of focus by discarding most of them. No certified comparison between these two strategies exists under photon noise. We prove an exact wave-optics conservation law for the defocus-integrated signed transfer function. In one dimension, passive absorption raises this budget as $1/\sqrt{T}$ at transmittance $T$, whereas in two dimensions absorption raises its orientation mean by at most $(1-q^2/4R^2)^{-1/2}$, or 0.8\% at 16 cycles per degree in a 4-mm pupil. Semidefinite dual certificates then bound every static and every time-multiplexed phase-only pupil on a pixel grid. Absorbing pupils exceed these certificates by factors up to \OneDRatioTwelveD{} on a pixel-center-sampled one-dimensional grid and up to \GridConvRatioFourteen{} (\TwoDRatioTr{} at 222-$\mu$m pitch) on sampled two-dimensional finite-pitch test sets. Across tested broadband eye models, a lossless phase mask achieves the sharpest acuity in dim light, whereas a rotationally symmetric absorbing lens with 51\% transmittance achieves the best worst-case acuity and reconstruction error in bright light.
+\end{abstract}
+
+\maketitle
+
+\head{Introduction}A lens with a large pupil collects many photons, yet its depth of focus is narrow. One passive remedy discards light through a small aperture, an annulus, or a shaded pupil to suppress defocus blur \cite{Welford1960,Mino1971,Ojeda1986,Zhou2009}, which is how small-aperture corneal inlays and intraocular lenses treat presbyopia \cite{Charman2019,FDAinlay,FDAlens}. The competing remedy transmits all light and reshapes the wavefront with a phase mask, including cubic wavefront coding \cite{Dowski1995}, logarithmic aspheres \cite{George2003}, and inverse-designed diffractive lenses and metalenses \cite{Banerji2020,Colburn2018,Bayati2020,Sitzmann2018}, along with its time-multiplexed counterpart, the focal sweep \cite{Hausler1972,Nagahara2008}.
+
+Prior bounds on lossless extended-depth-of-focus optics focus on the unsigned transfer function \cite{FitzGerrell1997}. Levin \textit{et al.} established an upper bound on the power spectrum that any camera can maintain across a depth range \cite{Levin2009}, Cossairt \textit{et al.} showed that the advantage of computational imaging depends on illuminance and shrinks in bright light \cite{Cossairt2013}, and Guichard \textit{et al.} exploited longitudinal chromatic aberration as a depth-of-field resource \cite{Guichard2009}. Meanwhile, Lagrange-dual and semidefinite relaxations in nanophotonics have produced solver-independent upper bounds that no physical structure can beat \cite{Angeris2019,Trivedi2020,Kuang2020,Molesky2020,Gustafsson2020,Chao2022,Gertler2025}. Those convex bounds have not been applied to depth of focus, and no theorem states when an absorbing pupil outperforms every lossless pupil under photon shot noise.
+
+This Letter gives four results. (i) An exact conservation law for the defocus-integrated signed transfer separates one dimension, where absorption enlarges the budget as $1/\sqrt{T}$, from two dimensions, where the orientation mean is capped at $B_0$ (at most 0.8\% above clear phase-only at 16~cpd in a 4-mm pupil). (ii) Semidefinite dual certificates bound every static and time-multiplexed phase-only pupil on a pixel grid, and absorbing pupils exceed them on sampled test sets. (iii) A first-order condition locates where absorption helps and proves nonstationarity at the best computed phase-only optimum. (iv) A broadband eye and sensor model maps three illuminance regimes for the tested designs. Strict separation is certified on the one-dimensional grid and finite-pitch two-dimensional grids, not for continuum rotationally symmetric pupils.
+
+\head{Signed transfer}Consider a pupil $\mathcal{A}\subset\mathbb{R}^D$ of measure $A_0$, either a slit of half-width $R$ ($D=1$) or a disc of radius $R$ ($D=2$). A passive mask multiplies the incident field by $P(\mathbf{r})=a(\mathbf{r})e^{i\phi(\mathbf{r})}$ with $a\le1$. A phase-only pupil has $a\equiv1$, while an absorbing pupil has transmittance $T=A_0^{-1}\int_{\mathcal{A}}|P|^2d^Dr<1$. At wavelength $\lambda$, a defocus $M$ in diopters adds the quadratic phase $-\pi M|\mathbf{r}|^2/\lambda$. A spatial frequency $\mathbf{f}$ in cycles per radian shifts the pupil by $\mathbf{q}=\lambda\mathbf{f}$, giving the optical transfer function
+\begin{equation}
+\OTF(\mathbf{q};M)=\frac{1}{TA_0}\int P(\mathbf{r}_-)\,\overline{P(\mathbf{r}_+)}\,e^{2\pi iM\mathbf{q}\cdot\mathbf{r}/\lambda}\,d^Dr ,
+\label{eq:otf}
+\end{equation}
+with $\mathbf{r}_\pm=\mathbf{r}\pm\mathbf{q}/2$. Because photon shot noise scales as $\sqrt{T}$, the signal-to-noise ratio (SNR) of a sinusoid relative to an in-focus open pupil is $\sqrt{T}\,|\OTF|$. A reader that applies one real, even filter across all depths, such as direct human vision or matching to in-focus templates, cannot undo a depth-dependent phase shift and instead receives the signed transfer
+\begin{equation}
+s(\mathbf{q};M)=\sqrt{T}\,\mathrm{Re}\,\OTF(\mathbf{q};M),
+\label{eq:s}
+\end{equation}
+where negative $s$ represents a contrast reversal. Our figure of merit is the worst case $\smin=\min_ks(\mathbf{q}_k;M_k)$ across a test set of frequencies and defocus values in $[0,\dM]$.
+
+\head{Conservation law}For $T>0$, $0<q<2R$, and regular $P$, integrating Eq.~(\ref{eq:otf}) over all defocus in the symmetric limit produces the delta function $(\lambda/q)\,\delta(\mathbf{r}\cdot\hat{\mathbf{q}})$. Only the chord $\mathbf{r}\cdot\hat{\mathbf{q}}=0$ survives, so the total budget $B(\mathbf{q})\equiv\int_{-\infty}^{\infty}s\,dM$ equals
+\begin{equation}
+B(\mathbf{q})=\frac{\lambda}{q\sqrt{A_0}}\,
+\frac{\mathrm{Re}\displaystyle\int P(\mathbf{r}_-)\,\overline{P(\mathbf{r}_+)}\,d^{D-1}r}
+{\Bigl[\displaystyle\int_{\mathcal{A}}|P|^2d^Dr\Bigr]^{1/2}} ,
+\label{eq:budget}
+\end{equation}
+where $\mathbf{r}$ runs along that chord. Changing the phase profile redistributes signed transfer across defocus without ever raising the total above the phase-aligned value.
+
+In one dimension the chord collapses to a single point $\mathbf{r}_\pm=\pm q/2$. The numerator is at most 1, giving $B\le\lambda/(2Rq\sqrt{T})$, which a binary slit of half-width $r_0>q/2$ attains with $T=r_0/R$. Absorption therefore enlarges the one-dimensional budget as $1/\sqrt{T}$.
+
+In two dimensions the integrand has unit modulus for a phase-only pupil, so the chord length caps the numerator at
+\begin{equation}
+B_\phi\le B_0\sqrt{1-q^2/4R^2},\qquad B_0\equiv\frac{2\lambda}{\pi qR}=\frac{2}{\pi fR} .
+\label{eq:b2d}
+\end{equation}
+Every rotationally symmetric phase-only pupil achieves equality because $\mathbf{r}_+$ and $\mathbf{r}_-$ share the same radius. For any passive pupil, the orientation mean of $B$ over the direction of $\mathbf{q}$ cannot exceed $B_0$ (Appendix~\ref{app:budget}). Absorption can therefore increase the two-dimensional budget by at most $(1-q^2/4R^2)^{-1/2}$, which is only $\RadBudgetGainPct\%$ above unity at 16 cycles per degree (cpd) in a 4-mm pupil. A centered pinhole of radius $r_0$ gives $B=B_0\sqrt{1-q^2/4r_0^2}$, strictly below the phase-only value.
+
+Any substantial two-dimensional gain from absorption at moderate frequencies therefore cannot come from enlarging the integral budget. Instead, it arises because a unit-modulus field cannot keep $s$ positive across every orientation and defocus in the span \cite{Levin2009}. Equation~(\ref{eq:b2d}) also fixes the scaling law. Any pupil with $s\ge0$ across all defocus obeys $\smin\le B/\dM$ when $\smin$ is taken over the continuous interval $[0,\dM]$, so its SNR$^2$ decays as $\dM^{-2}$, whereas the unsigned Parseval counterpart decays as $\dM^{-1}$ as in Ref.~\cite{Levin2009}.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig1_sdp_dichotomy.pdf}
+\caption{(a) Worst-case signed transfer $\smin$ versus defocus span (SDP is the dual certificate, complex is the absorbing pupil, radial values are on unseen frequencies). (b) Square-pixel pupil at $\dM=2$~D showing achieved $\smin$, fixed-$T$ bound $\sT$, and phase-only bound $\sphi$, with shaded pupils beating all phase-only pupils.}
+\label{fig:sdp}
+\end{figure*}
+
+\head{Dual certificates}Partition the pupil into $N$ equal-area pixels with $P\in\mathbb{C}^N$ constant on each pixel. Each test pair $k$ defines a sparse Hermitian matrix $H_k$ satisfying $s_k=P^\dagger H_kP/(N\sqrt{T})$. Every phase-only pupil forms a rank-one matrix $X=PP^\dagger$ with $X\succeq0$ and $X_{jj}=1$, and any time-multiplexed ensemble of phase-only pupils, such as a focal sweep, produces a time-averaged $X$ with the exact same constraints. Dropping the rank-one requirement yields the semidefinite relaxation of Shor \cite{Shor1987,Goemans1995,Luo2010,Waldspurger2015}, whose Lagrange dual \cite{Boyd2004} supplies a certificate. For any weights $\alpha_k\ge0$ summing to 1, $H(\alpha)=\sum_k\alpha_kH_k$, and $\tilde{\nu}\in\mathbb{R}^N$,
+\begin{equation}
+\mathrm{diag}(\tilde{\nu})-H(\alpha)\succeq0\;\Longrightarrow\;\smin\le\frac{1}{N}\sum_{j=1}^{N}\tilde{\nu}_j\equiv\sphi
+\label{eq:cert}
+\end{equation}
+holds for every static and every time-multiplexed phase-only pupil on the grid, without smoothness or symmetry assumptions. Similarly, for every passive pupil of transmittance $T$ and every $\nu\ge0$ (Appendix~\ref{app:cert}),
+\begin{equation}
+\smin\le\frac{1}{\sqrt{T}}\Bigl[\frac{1}{N}\sum_{j=1}^{N}\nu_j+T\,\lambda_{\max}\bigl(H(\alpha)-\mathrm{diag}\,\nu\bigr)\Bigr]\equiv\sT .
+\label{eq:certT}
+\end{equation}
+One Hermitian eigendecomposition checks Eq.~(\ref{eq:cert}) independently of the solver, and we add the magnitude of any negative eigenvalue, here below $\SlackEigMax\times10^{-15}$, directly to the bound.
+
+Figure~\ref{fig:sdp}(a) evaluates a pixel-center-sampled one-dimensional slit with $N=\OneDN$ at \OneDFreq~cpd and $\lambda=555$~nm (exact sub-pixel integration introduces an additional sinc factor at large defocus). Our best phase-only pupil reaches at least \OneDTightMinPct\% of $\sphi$ at every span, confirming that the certificate is tight. The best absorbing pupil exceeds $\sphi$ by \OneDRatioFourD{} at 4~D and \OneDRatioTwelveD{} at 12~D (\OneDSnrSqTwelveD{} in SNR$^2$) at $T=\OneDCxTTwelveD$. From \OneDSlitFirstD~D upward, even a plain binary slit exceeds $\sphi$, reaching \OneDSlitRatioTwelveD{} at 12~D, so separation is strict and global on this sampled model.
+
+In two dimensions we test $N=\TwoDN$ square pixels of \TwoDPitch-$\mu$m pitch across a 4-mm pupil on a sampled test set of 6 frequencies from 4 to 14~cpd, 8 orientations, and 14 defocus steps. At $\dM=2$~D, $\sphi=\TwoDSDPShort$, and the best phase-only pupil reaches \TwoDPhaseTrPct\% of that bound. An absorbing pupil with $T=\TwoDCxT$ reaches $\TwoDRatioTr\,\sphi$ on the test set and $\TwoDRatioUnseenTwoD\,\sphi$ on a denser unseen superset that contains the test set, making both figures strict separations. Figure~\ref{fig:sdp}(b) shows that absorbing pupils exceed $\sphi$ across $T$ from \TwoDTlo{} to \TwoDThi, peaking at $\TwoDPhaseDiagPeakRatio\,\sphi$ for $T=\TwoDPhaseDiagPeakT$ at 222-$\mu$m pitch, while $\sT$ stays at most $\TwoDFixedTPeak\,\sphi$ across the eight tested transmittances.
+
+This finite-pitch separation has limits. The unseen ratio is \TwoDRatioUnseenHalfD{} at 0.5~D and \TwoDRatioUnseenOneD{} at 1~D, and at 3~D the optimizer found no pupil above $\sphi$ (ratio \TwoDRatioThreeD). Across pitches on the sampled 2-D set, the ratio drops from \GridConvRatioFourteen{} ($N=\GridConvNFourteen$) through \GridConvRatioEighteen{} (\TwoDN) and \GridConvRatioTwentyTwo{} (\GridConvNTwentyTwo) to \GridConvRatioTwentySix{} (\GridConvNTwentySix). Strict two-dimensional separation is therefore claimed only for sampled finite-pitch grids.
+
+For rotationally symmetric pupils we discretize the disc into \RadNr{} equal-area rings across 25 frequencies from 4 to 16~cpd. Between 2 and 8~D, $\sphi\,\dM$ remains between \RadProdMin{} and \RadProdMax~D [Fig.~\ref{fig:sdp}(a)], tracking the 16-cpd budget $B=\RadBudgetEdge$~D of Eq.~(\ref{eq:b2d}) even though the certificate allows contrast reversal outside the span. At 4~D, the converged phase-only pupil stays positive on unseen frequencies at $\smin=\RadPhaseUnFourD$, or \RadPhaseFracFourD\% of $\sphi=\RadSDPFourD$. The best absorbing pupil reaches \RadCxUnFourD, gaining \RadCxOverPhFourDPct\% in SNR$^2$ while remaining below $\sphi$. Unseen SNR$^2$ improves by \RadCxOverPhOneDPct\% at 1~D and stays positive at 2, 3, 4, and 8~D, whereas at 6~D the absorbing pupil wins on the training grid (\RadCxTrSixD{} against \RadPhTrSixD) but dips below phase-only on unseen frequencies (\RadCxUnSixD{} against \RadPhUnSixD).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig2_dual_maps_and_kkt.pdf}
+\caption{(a) Optimal dual field $\tilde{\nu}^*$ for the square-pixel pupil at $\dM=2$~D. (b) Optimal absorbing amplitude mask, which correlates with (a) at $r=\TwoDCorrNuA$. (c) Twenty phase-only local optima on a $64^2$ grid at $\dM=4$~D plotted against their values after releasing amplitude, colored by final $T$ with the dashed line marking equality.}
+\label{fig:kkt}
+\end{figure*}
+
+\head{Absorption condition}Let $P^*$ be a phase-only optimum with value $s^*$ and active-constraint weights $\alpha^*$, and define the local contrast $c_j=\mathrm{Re}[\overline{P^*_j}\,(H(\alpha^*)P^*)_j]$, whose pixel mean is $s^*$. Differentiating with respect to pixel intensity $I_j=|P_j|^2$ gives
+\begin{equation}
+\frac{\partial s}{\partial I_j}\Big|_{I\equiv1}=\frac{1}{N}\Bigl(c_j-\frac{s^*}{2}\Bigr) .
+\label{eq:kkt}
+\end{equation}
+Removing light at pixel $j$ increases the weighted merit whenever $c_j<s^*/2$, because that pixel contributes less than half of the average contrast while adding full shot noise. A phase-only pupil can be stationary in the passive problem only if some active weights leave no pixel below this threshold. In focus, a clear circular pupil with isotropic weights has its lowest contrast on the rim, where $c_j-s^*/2=(x/\pi)\sqrt{1-x^2}>0$ for $x=q/2R$, so the lossless pupil is stationary and every computed optimum at $\dM=0$ keeps $T=1$. When the relaxation is tight, complementary slackness identifies $\tilde{\nu}_j=c_j$, so $\tilde{\nu}^*$ directly maps local contrast. As a result, the optimal absorbing pupil preserves the bright center and darkens the outer rim [Figs.~\ref{fig:kkt}(a) and \ref{fig:kkt}(b)].
+
+We tested this condition on a $64^2$ grid at $\dM=4$~D across all frequencies from 4 to 16~cpd. Random starts produced \MultiStartTotal{} phase-only local optima spanning $\smin=\KKTPhaseMin$ to \KKTPhaseMax. Joint amplitude-and-phase optimization from each start raised $\smin$ in \MultiStartImproved{} of \MultiStartTotal{} runs by \KKTGainMinPct\% to \KKTGainMaxPct\%, lowering $T$ to \KKTTmin{}--\KKTTmax{} [Fig.~\ref{fig:kkt}(c)]. At the best phase-only optimum, a linear program over the \KKTNActive{} near-active constraints finds a pure absorption direction that raises all of them simultaneously at a rate of at least $\KKTLPVal\times10^{-4}$ per unit removed amplitude, proving that this optimum is not stationary. Including a broadband frequency set is essential, because a phase-only pupil trained on a narrow 10-cpd ring reaches $\smin=\RingTenInBand$ in-band yet collapses to $\RingTenOffBand$ across 4 to 16~cpd.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig3_polychromatic_wiener.pdf}
+\caption{(a) Amplitude and unwrapped phase profiles of the hybrid lens alongside the pinhole amplitude and the phase-only optimum. (b) Polychromatic error of a single depth-invariant Wiener filter versus incident photons per pixel, showing the worst case over 0 to 4~D (symbols) and the depth mean (dashed curves).}
+\label{fig:hybrid}
+\end{figure*}
+
+\begin{table}
+\caption{Broadband worst case over 0 to 4~D for a 4-mm pupil, with plain apertures listed by diameter. Here $\smin$ is the polychromatic signed transfer, acuity is in logMAR (lower is sharper) for the Barten reader at 120 and 3$\cdm$ and the letter reader (E) at 120$\cdm$, and MSE is the Wiener error at $10^4$ photons.}
+\label{tab:designs}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Pupil & $T$ & $\smin$ & 120 & 3 & E & MSE \\
+\hline
+\input{table_summary.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\head{Broadband regimes}We next evaluate broadband light, chromatic aberration, and end-to-end tasks for rotationally symmetric pupils designed at 555~nm across a 4-D span in a 4-mm pupil. Table~\ref{tab:designs} compares six pupils focused at mid-span, namely the open pupil, two plain apertures matching a commercial corneal inlay and intraocular lens \cite{FDAinlay,FDAlens}, the optimal pinhole (\PinDiam~mm), the phase-only optimum, and a hybrid lens obtained by seeding an absorbing optimization from the pinhole [Fig.~\ref{fig:hybrid}(a)]. The hybrid lens blocks \HybBlockedPct\% of the light ($T=\HybTransmittance$), with \HybBlockedOuterPct\% of that absorption outside radius \HybOuterRadius~mm. Its narrowest ring is \RadRimWidth~$\mu$m wide, within the reach of amplitude-and-phase metasurfaces \cite{Overvig2019}.
+
+Polychromatic performance uses five photopically weighted wavelengths from 470 to 650~nm, the longitudinal chromatic aberration model of Thibos \textit{et al.} \cite{Thibos1992}, and dispersive mask phase scaling as $1/\lambda$. Three readers evaluate the resulting images (Appendix~\ref{app:methods}), specifically the Barten contrast-sensitivity model \cite{Barten1999} at 120 and 3$\cdm$, a calibrated four-alternative tumbling-E reader with sharp templates \cite{Watson2008}, and a single depth-invariant Wiener filter with shot noise and 3-electron read noise.
+
+In bright light the hybrid lens achieves the best worst case among the tested designs across all three readers. Its Barten acuity reaches $\HybDayWorst$ logMAR against $\PinDayWorst$ for the pinhole and $\PhDayWorst$ for the phase-only pupil [Fig.~\ref{fig:vision}(a)], and its letter acuity reaches $\HybLetterWorst$ against $\PinLetterWorst$ and $\PhLetterWorst$. At $10^4$ photons, its worst Wiener error is \WienerTenKRatioPh{} times lower than the phase-only pupil and \WienerTenKRatioPin{} times lower than the pinhole. The acuity margins are modest, at \DayGainLogMAR{} and \LetterGainLogMAR{} logMAR over the phase-only pupil and \LetterPinGainLogMAR{} logMAR over the pinhole for letters, where one eye-chart line equals 0.1 logMAR.
+
+In dim light the ranking among these designs reverses, with the phase-only pupil reading $\PhDimWorst$ logMAR, the pinhole $\PinDimWorst$, and the hybrid lens $\HybDimWorst$. On the sampled photon grid, the sensor separates into three regimes [Fig.~\ref{fig:hybrid}(b)]. Up to $\WienerCrossMeanLo$ photons, the phase-only pupil gives the lowest depth-mean error (\WienerTenPhPhase{} against \WienerTenPhHyb{} at 10 photons), although the hybrid lens retains the lower worst case (\WienerTenPhWorstHyb{} against \WienerTenPhWorstPhase). Between $\WienerCrossMeanHi$ and $\WienerCrossPinLo$ photons, the hybrid lens ranks first and the phase-only pupil second on both metrics, while from $\WienerCrossPinHi$ photons upward the hybrid lens ranks first and the pinhole moves into second.
+
+Two caveats apply. The phase-only pupil keeps the highest polychromatic $\smin$ (Table~\ref{tab:designs}) because all designs used one wavelength, so the hybrid gain appears in the readers. The result also depends on the basin, because an absorbing optimum seeded from the phase-only pupil ($T=\HiTTransmittance$) has worse bright-light Barten acuity ($\HiTDayWorst$) than the phase-only pupil.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig4_vision_clinical.pdf}
+\caption{(a) Through-focus Barten acuity at 120$\cdm$ (solid) and 3$\cdm$ (dotted, phase-only and hybrid), with calibrated letter thresholds (markers). (b) Clinical defocus curves \cite{Holladay1991,FDAinlay,FDAlens} (symbols) and blur law (curves) for 1.0, 1.6, and 2.0~mm apertures using constants from Ref.~\cite{Holladay1991}.}
+\label{fig:vision}
+\end{figure*}
+
+\head{Clinical anchor}Small-aperture optics already anchor clinical presbyopia correction. We gather defocus measurements from six published sources covering artificial pupils \cite{Holladay1991,Hickenbotham2012,Tabernero2011}, a 1.6-mm corneal inlay \cite{FDAinlay}, a 1.36-mm intraocular lens \cite{FDAlens}, and pinhole spectacles \cite{Kim2017}. For an aperture of diameter $d$ and in-focus resolution $\mathrm{MAR}_0$, the geometric-diffraction blur law is $\mathrm{MAR}^2=\max[\mathrm{MAR}_0^2,(a\lambda/d)^2]+(bMd)^2$, with $a=\ClinLawA$ and $b=\ClinLawB$ fitted solely to Ref.~\cite{Holladay1991}. Imaging the intraocular lens aperture into the entrance pupil (1.60~mm) with a fitted curve center and the measured in-focus acuity floor gives an agreement check of \ClinLensRMS{} logMAR rms [Fig.~\ref{fig:vision}(b)] and a depth range of \ClinLensRangeLaw~D at 0.2 logMAR or better, compared with \ClinLensRangeMeas~D measured. For the inlay, the rms error is \ClinInlayRMS{} logMAR up to 2.5~D and \ClinInlayFarRMS{} logMAR from 3 to 5~D, where the law reads too sharp. A single constant $b$ does not fit every cohort, because an adaptive-optics infrared dataset \cite{Hickenbotham2012} yields \ClinBRatio{} of the fitted value. The law places the optimal aperture at 2~D of defocus at \ClinBestHoleMm~mm, close to the \PinDiam-mm wave-optics pinhole. These measurements validate the pinhole baseline only, as the hybrid lens remains to be fabricated.
+
+\head{Conclusion}Passive absorption is a quantifiable resource for depth of focus, depending on dimension, pitch, and illuminance. Against every static or time-multiplexed phase-only pupil, absorption delivers a certified factor up to \OneDRatioTwelveD{} on the pixel-center-sampled one-dimensional grid and up to \GridConvRatioFourteen{} (\TwoDRatioTr{} at 222-$\mu$m pitch) on sampled two-dimensional finite-pitch grids, shrinking with finer pitch. For continuum radial pupils, the conservation law caps the orientation-averaged budget gain at 0.8\% at 16~cpd in a 4-mm pupil, leaving a modest uncertified gain. Across the tested broadband designs and readers, a lossless mask wins in dim light and photon-starved mean error, whereas a half-transmitting hybrid lens beats both the phase-only design and pinholes in bright light. Our model is scalar with fixed pupil size and nominal fabrication, so measuring a built hybrid lens against a phase-only lens at two light levels is the next test. The dual certificates apply directly to any pixelated pupil, including metalenses and spatial light modulators.
+
+\paragraph*{Data availability.}The code, result files, and digitized clinical curves supporting this article are openly available at Zenodo, DOI \href{https://doi.org/10.5281/zenodo.24732687}{10.5281/zenodo.24732687}, and at \url{https://github.com/dvgyl/pinhole-vision}.
+
+\paragraph*{AI use disclosure.}The author used large language model assistants (Google Gemini 4 Neon, Anthropic Claude Fable 5.2, Anthropic Claude Opus 5.5, and OpenAI GPT-6.2 Sol) to check derivations, write and test numerical code, digitize published curves, draft this text, and run final pre-submission checks. The author has checked everything and remains responsible for everything published.
+
+\appendix
+
+\section{Budget bounds}
+\label{app:budget}
+For $T>0$, $0<q<2R$, and regular $P$, Eq.~(\ref{eq:budget}) holds as the symmetric limit of the defocus integral. For any passive pupil in the disc, let $n(\theta)$ be the numerator of Eq.~(\ref{eq:budget}) for $\hat{\mathbf{q}}=(\cos\theta,\sin\theta)$, with chord coordinate $t$ and $\mathbf{r}_\pm=t\,\hat{\mathbf{q}}_\perp\pm(q/2)\hat{\mathbf{q}}$. Then $|n|\le\frac12\int(|P(\mathbf{r}_-)|^2+|P(\mathbf{r}_+)|^2)\,dt$. Each map $(t,\theta)\mapsto\mathbf{r}_\pm$ has Jacobian $|t|=(r^2-q^2/4)^{1/2}$ and covers the annulus $r>q/2$ twice. Setting $\tau=r^2-q^2/4$ and $\tau_m=R^2-q^2/4$,
+\begin{equation}
+\frac{1}{2\pi}\int_0^{2\pi}|n(\theta)|\,d\theta\le\int_0^{\tau_m}\frac{w(\tau)}{\sqrt{\tau}}\,d\tau\le2\sqrt{m},
+\end{equation}
+where $w\in[0,1]$ is the angular mean of $|P|^2$ and $m=\int_0^{\tau_m}w\,d\tau$. The final inequality holds because setting $w=1$ on $[0,m]$ maximizes the integral at fixed $m$. Since the transmitted energy satisfies $\int|P|^2d^2r\ge\pi m$ and $A_0=\pi R^2$, the orientation mean of $B$ is at most $(\lambda/q\sqrt{\pi}R)(2\sqrt{m}/\sqrt{\pi m})=B_0$, with equality for an annulus of inner radius $q/2$. For any pupil with $s\ge0$ at all defocus, $\dM\,\smin\le\int_0^{\dM}s\,dM\le B$ over the continuous interval $[0,\dM]$.
+
+\section{Certificates and absorption condition}
+\label{app:cert}
+A phase-only ensemble with weights $w_t$ defines $X=\sum_tw_tP_tP_t^\dagger$, which satisfies $X\succeq0$, $X_{jj}=1$, and time-averaged signed transfer $s_k=\mathrm{tr}(H_kX)/N$. Under Eq.~(\ref{eq:cert}), $\smin\le\mathrm{tr}[H(\alpha)X]/N\le\mathrm{tr}[\mathrm{diag}(\tilde{\nu})X]/N=\sum_j\tilde{\nu}_j/N$. For any passive pupil, letting $\mu=\lambda_{\max}(H(\alpha)-\mathrm{diag}\,\nu)$ gives $P^\dagger H(\alpha)P\le\sum_j\nu_j|P_j|^2+\mu\|P\|^2\le\sum_j\nu_j+\mu NT$ because $\nu_j\ge0$ and $|P_j|\le1$. Dividing by $N\sqrt{T}$ yields Eq.~(\ref{eq:certT}).
+
+To obtain Eq.~(\ref{eq:kkt}), write $P_j=\sqrt{I_j}\,e^{i\phi_j}$. The quadratic form $F=P^\dagger H(\alpha^*)P$ is homogeneous of degree one in $I$ with $\partial F/\partial I_j=c_j$ at $I\equiv1$. Applying the product rule to $s=F/(N\sqrt{T})$ with $\partial T/\partial I_j=1/N$ gives Eq.~(\ref{eq:kkt}). Euler's theorem gives $\sum_jc_j=Ns^*$, so the derivatives in Eq.~(\ref{eq:kkt}) sum to $s^*/2>0$. Uniform dimming therefore always lowers $s$, and absorption improves performance only when applied selectively.
+
+\section{Numerical methods}
+\label{app:methods}
+We minimize the dual objective over $(\alpha,\tilde{\nu})$ via L-BFGS-B with a smoothed largest eigenvalue (code and checks assisted by the AI tools above). Any feasible pair gives a valid upper bound, so incomplete minimization only loosens a certificate. We maximize a smoothed minimum over pupils with the same solver from random phases and three seeds, namely mid-span defocus, the phase-only optimum, and the optimal pinhole.
+
+The square-pixel model integrates shifted pixel overlaps analytically, with an unseen superset of 11 frequencies, 16 orientations, and 40 defocus steps. In the ring model, the 25 and 49 nominal frequencies map to the same 22 distinct pixel shifts, so the denser evaluation adds defocus steps at 0.125~D, and the ring certificate shifts by \RadNrConvPct\% from 80 to 120 rings.
+
+The Barten reader multiplies the radially averaged polychromatic transfer by the neural contrast sensitivity at retinal illuminance proportional to $T$, mapping its cutoff $f_c$ to $\log_{10}(37.3\,\mathrm{cpd}/f_c)$. The letter reader whitens images by the Barten noise spectrum at 62.5\% correct, calibrated so an in-focus 3-mm pupil reads $-0.35$ logMAR at 120$\cdm$. The Wiener filter uses an $f^{-2}$ object spectrum from 4 to 16~cpd across 25 depths, dividing the relative noise variance $1/n+9/n^2$ ($n=N_{\mathrm{ph}}T$) uniformly across frequency bins.
+
+\bibliography{refs}
+
+\end{document}

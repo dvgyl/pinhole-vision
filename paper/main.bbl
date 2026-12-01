@@ -1,0 +1,513 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{39}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Welford}(1960)}]{Welford1960}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~T.}\ \bibnamefont
+  {Welford}},\ }\bibfield  {title} {\bibinfo {title} {Use of annular apertures
+  to increase focal depth},\ }\href {https://doi.org/10.1364/JOSA.50.000749}
+  {\bibfield  {journal} {\bibinfo  {journal} {J. Opt. Soc. Am.}\ }\textbf
+  {\bibinfo {volume} {50}},\ \bibinfo {pages} {749} (\bibinfo {year}
+  {1960})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mino}\ and\ \citenamefont {Okano}(1971)}]{Mino1971}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Mino}}\ and\ \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Okano}},\
+  }\bibfield  {title} {\bibinfo {title} {Improvement in the {OTF} of a
+  defocused optical system through the use of shaded apertures},\ }\href
+  {https://doi.org/10.1364/AO.10.002219} {\bibfield  {journal} {\bibinfo
+  {journal} {Appl. Opt.}\ }\textbf {\bibinfo {volume} {10}},\ \bibinfo {pages}
+  {2219} (\bibinfo {year} {1971})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ojeda-Casta{\~n}eda}\ \emph
+  {et~al.}(1986)\citenamefont {Ojeda-Casta{\~n}eda}, \citenamefont
+  {Andr{\'e}s},\ and\ \citenamefont {D{\'i}az}}]{Ojeda1986}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Ojeda-Casta{\~n}eda}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Andr{\'e}s}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {D{\'i}az}},\ }\bibfield  {title} {\bibinfo {title} {Annular apodizers for
+  low sensitivity to defocus and to spherical aberration},\ }\href
+  {https://doi.org/10.1364/OL.11.000487} {\bibfield  {journal} {\bibinfo
+  {journal} {Opt. Lett.}\ }\textbf {\bibinfo {volume} {11}},\ \bibinfo {pages}
+  {487} (\bibinfo {year} {1986})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhou}\ and\ \citenamefont {Nayar}(2009)}]{Zhou2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Zhou}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Nayar}},\
+  }\bibfield  {title} {\bibinfo {title} {What are good apertures for defocus
+  deblurring?},\ }in\ \href {https://doi.org/10.1109/ICCPHOT.2009.5559018}
+  {\emph {\bibinfo {booktitle} {2009 IEEE International Conference on
+  Computational Photography (ICCP)}}}\ (\bibinfo  {publisher} {IEEE},\ \bibinfo
+  {year} {2009})\ pp.\ \bibinfo {pages} {1--8}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Charman}(2019)}]{Charman2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~N.}\ \bibnamefont
+  {Charman}},\ }\bibfield  {title} {\bibinfo {title} {Pinholes and presbyopia:
+  solution or sideshow?},\ }\href {https://doi.org/10.1111/opo.12594}
+  {\bibfield  {journal} {\bibinfo  {journal} {Ophthalmic Physiol. Opt.}\
+  }\textbf {\bibinfo {volume} {39}},\ \bibinfo {pages} {1} (\bibinfo {year}
+  {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{U.S. Food and Drug
+  Administration}}(2015)}]{FDAinlay}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibnamefont {{U.S. Food and Drug
+  Administration}}},\ }\href@noop {} {\bibinfo {title} {{KAMRA} inlay,
+  premarket approval {P120023}: Summary of safety and effectiveness data, and
+  professional labeling}},\ \bibinfo {howpublished}
+  {\url{https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P120023}}
+  (\bibinfo {year} {2015})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{U.S. Food and Drug
+  Administration}}(2022)}]{FDAlens}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibnamefont {{U.S. Food and Drug
+  Administration}}},\ }\href@noop {} {\bibinfo {title} {{IC-8 Apthera}
+  intraocular lens, premarket approval {P210005}: Summary of safety and
+  effectiveness data}},\ \bibinfo {howpublished}
+  {\url{https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P210005}}
+  (\bibinfo {year} {2022})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dowski}\ and\ \citenamefont
+  {Cathey}(1995)}]{Dowski1995}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~R.}\ \bibnamefont
+  {Dowski}}\ and\ \bibinfo {author} {\bibfnamefont {W.~T.}\ \bibnamefont
+  {Cathey}},\ }\bibfield  {title} {\bibinfo {title} {Extended depth of field
+  through wave-front coding},\ }\href {https://doi.org/10.1364/AO.34.001859}
+  {\bibfield  {journal} {\bibinfo  {journal} {Appl. Opt.}\ }\textbf {\bibinfo
+  {volume} {34}},\ \bibinfo {pages} {1859} (\bibinfo {year}
+  {1995})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {George}\ and\ \citenamefont
+  {Chi}(2003)}]{George2003}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {George}}\ and\ \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Chi}},\
+  }\bibfield  {title} {\bibinfo {title} {Extended depth of field using a
+  logarithmic asphere},\ }\href {https://doi.org/10.1088/1464-4258/5/5/358}
+  {\bibfield  {journal} {\bibinfo  {journal} {J. Opt. A: Pure Appl. Opt.}\
+  }\textbf {\bibinfo {volume} {5}},\ \bibinfo {pages} {S157} (\bibinfo {year}
+  {2003})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Banerji}\ \emph {et~al.}(2020)\citenamefont
+  {Banerji}, \citenamefont {Meem}, \citenamefont {Majumder}, \citenamefont
+  {Sensale-Rodriguez},\ and\ \citenamefont {Menon}}]{Banerji2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Banerji}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Meem}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Majumder}}, \bibinfo
+  {author} {\bibfnamefont {B.}~\bibnamefont {Sensale-Rodriguez}},\ and\
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Menon}},\ }\bibfield
+  {title} {\bibinfo {title} {Extreme-depth-of-focus imaging with a flat lens},\
+  }\href {https://doi.org/10.1364/OPTICA.384164} {\bibfield  {journal}
+  {\bibinfo  {journal} {Optica}\ }\textbf {\bibinfo {volume} {7}},\ \bibinfo
+  {pages} {214} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Colburn}\ \emph {et~al.}(2018)\citenamefont
+  {Colburn}, \citenamefont {Zhan},\ and\ \citenamefont
+  {Majumdar}}]{Colburn2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Colburn}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Zhan}},\ and\
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Majumdar}},\ }\bibfield
+  {title} {\bibinfo {title} {Metasurface optics for full-color computational
+  imaging},\ }\href {https://doi.org/10.1126/sciadv.aar2114} {\bibfield
+  {journal} {\bibinfo  {journal} {Sci. Adv.}\ }\textbf {\bibinfo {volume}
+  {4}},\ \bibinfo {pages} {eaar2114} (\bibinfo {year} {2018})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Bayati}\ \emph {et~al.}(2020)\citenamefont {Bayati},
+  \citenamefont {Pestourie}, \citenamefont {Colburn}, \citenamefont {Lin},
+  \citenamefont {Johnson},\ and\ \citenamefont {Majumdar}}]{Bayati2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Bayati}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Pestourie}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Colburn}}, \bibinfo
+  {author} {\bibfnamefont {Z.}~\bibnamefont {Lin}}, \bibinfo {author}
+  {\bibfnamefont {S.~G.}\ \bibnamefont {Johnson}},\ and\ \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Majumdar}},\ }\bibfield  {title} {\bibinfo
+  {title} {Inverse designed metalenses with extended depth of focus},\ }\href
+  {https://doi.org/10.1021/acsphotonics.9b01703} {\bibfield  {journal}
+  {\bibinfo  {journal} {ACS Photonics}\ }\textbf {\bibinfo {volume} {7}},\
+  \bibinfo {pages} {873} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Sitzmann}\ \emph {et~al.}(2018)\citenamefont
+  {Sitzmann}, \citenamefont {Diamond}, \citenamefont {Peng}, \citenamefont
+  {Dun}, \citenamefont {Boyd}, \citenamefont {Heidrich}, \citenamefont
+  {Heide},\ and\ \citenamefont {Wetzstein}}]{Sitzmann2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Sitzmann}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Diamond}},
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Peng}}, \bibinfo {author}
+  {\bibfnamefont {X.}~\bibnamefont {Dun}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Boyd}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Heidrich}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Heide}},\
+  and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Wetzstein}},\
+  }\bibfield  {title} {\bibinfo {title} {End-to-end optimization of optics and
+  image processing for achromatic extended depth of field and super-resolution
+  imaging},\ }\href {https://doi.org/10.1145/3197517.3201333} {\bibfield
+  {journal} {\bibinfo  {journal} {ACM Trans. Graph.}\ }\textbf {\bibinfo
+  {volume} {37}},\ \bibinfo {pages} {114} (\bibinfo {year} {2018})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {H{\"a}usler}(1972)}]{Hausler1972}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {H{\"a}usler}},\ }\bibfield  {title} {\bibinfo {title} {A method to increase
+  the depth of focus by two step image processing},\ }\href
+  {https://doi.org/10.1016/0030-4018(72)90243-X} {\bibfield  {journal}
+  {\bibinfo  {journal} {Opt. Commun.}\ }\textbf {\bibinfo {volume} {6}},\
+  \bibinfo {pages} {38} (\bibinfo {year} {1972})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nagahara}\ \emph {et~al.}(2008)\citenamefont
+  {Nagahara}, \citenamefont {Kuthirummal}, \citenamefont {Zhou},\ and\
+  \citenamefont {Nayar}}]{Nagahara2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Nagahara}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Kuthirummal}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Zhou}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.~K.}\ \bibnamefont {Nayar}},\
+  }\bibfield  {title} {\bibinfo {title} {Flexible depth of field photography},\
+  }in\ \href {https://doi.org/10.1007/978-3-540-88693-8_5} {\emph {\bibinfo
+  {booktitle} {Computer Vision -- ECCV 2008}}},\ \bibinfo {series and number}
+  {Lecture Notes in Computer Science}\ (\bibinfo  {publisher} {Springer},\
+  \bibinfo {address} {Berlin},\ \bibinfo {year} {2008})\ pp.\ \bibinfo {pages}
+  {60--73}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {FitzGerrell}\ \emph {et~al.}(1997)\citenamefont
+  {FitzGerrell}, \citenamefont {Dowski},\ and\ \citenamefont
+  {Cathey}}]{FitzGerrell1997}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~R.}\ \bibnamefont
+  {FitzGerrell}}, \bibinfo {author} {\bibfnamefont {E.~R.}\ \bibnamefont
+  {Dowski}},\ and\ \bibinfo {author} {\bibfnamefont {W.~T.}\ \bibnamefont
+  {Cathey}},\ }\bibfield  {title} {\bibinfo {title} {Defocus transfer function
+  for circularly symmetric pupils},\ }\href
+  {https://doi.org/10.1364/AO.36.005796} {\bibfield  {journal} {\bibinfo
+  {journal} {Appl. Opt.}\ }\textbf {\bibinfo {volume} {36}},\ \bibinfo {pages}
+  {5796} (\bibinfo {year} {1997})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Levin}\ \emph {et~al.}(2009)\citenamefont {Levin},
+  \citenamefont {Hasinoff}, \citenamefont {Green}, \citenamefont {Durand},\
+  and\ \citenamefont {Freeman}}]{Levin2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Levin}}, \bibinfo {author} {\bibfnamefont {S.~W.}\ \bibnamefont {Hasinoff}},
+  \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Green}}, \bibinfo
+  {author} {\bibfnamefont {F.}~\bibnamefont {Durand}},\ and\ \bibinfo {author}
+  {\bibfnamefont {W.~T.}\ \bibnamefont {Freeman}},\ }\bibfield  {title}
+  {\bibinfo {title} {{4D} frequency analysis of computational cameras for depth
+  of field extension},\ }\href {https://doi.org/10.1145/1531326.1531403}
+  {\bibfield  {journal} {\bibinfo  {journal} {ACM Trans. Graph.}\ }\textbf
+  {\bibinfo {volume} {28}},\ \bibinfo {pages} {97} (\bibinfo {year}
+  {2009})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cossairt}\ \emph {et~al.}(2013)\citenamefont
+  {Cossairt}, \citenamefont {Gupta},\ and\ \citenamefont
+  {Nayar}}]{Cossairt2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {O.}~\bibnamefont
+  {Cossairt}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Gupta}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.~K.}\ \bibnamefont {Nayar}},\
+  }\bibfield  {title} {\bibinfo {title} {When does computational imaging
+  improve performance?},\ }\href {https://doi.org/10.1109/TIP.2012.2216538}
+  {\bibfield  {journal} {\bibinfo  {journal} {IEEE Trans. Image Process.}\
+  }\textbf {\bibinfo {volume} {22}},\ \bibinfo {pages} {447} (\bibinfo {year}
+  {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Guichard}\ \emph {et~al.}(2009)\citenamefont
+  {Guichard}, \citenamefont {Nguyen}, \citenamefont {Tessi{\`e}res},
+  \citenamefont {Pyanet}, \citenamefont {Tarchouna},\ and\ \citenamefont
+  {Cao}}]{Guichard2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Guichard}}, \bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
+  {Nguyen}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Tessi{\`e}res}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Pyanet}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Tarchouna}},\
+  and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Cao}},\ }\bibfield
+  {title} {\bibinfo {title} {Extended depth-of-field using sharpness transport
+  across color channels},\ }in\ \href {https://doi.org/10.1117/12.805915}
+  {\emph {\bibinfo {booktitle} {Digital Photography V}}},\ \bibinfo {series}
+  {Proc. SPIE}, Vol.\ \bibinfo {volume} {7250}\ (\bibinfo {year} {2009})\ p.\
+  \bibinfo {pages} {72500N}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Angeris}\ \emph {et~al.}(2019)\citenamefont
+  {Angeris}, \citenamefont {Vu{\v{c}}kovi{\'c}},\ and\ \citenamefont
+  {Boyd}}]{Angeris2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Angeris}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Vu{\v{c}}kovi{\'c}}},\ and\ \bibinfo {author} {\bibfnamefont {S.~P.}\
+  \bibnamefont {Boyd}},\ }\bibfield  {title} {\bibinfo {title} {Computational
+  bounds for photonic design},\ }\href
+  {https://doi.org/10.1021/acsphotonics.9b00154} {\bibfield  {journal}
+  {\bibinfo  {journal} {ACS Photonics}\ }\textbf {\bibinfo {volume} {6}},\
+  \bibinfo {pages} {1232} (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Trivedi}\ \emph {et~al.}(2020)\citenamefont
+  {Trivedi}, \citenamefont {Angeris}, \citenamefont {Su}, \citenamefont {Boyd},
+  \citenamefont {Fan},\ and\ \citenamefont {Vu{\v{c}}kovi{\'c}}}]{Trivedi2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Trivedi}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Angeris}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Su}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Boyd}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Fan}},\ and\ \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Vu{\v{c}}kovi{\'c}}},\ }\bibfield  {title} {\bibinfo
+  {title} {Bounds for scattering from absorptionless electromagnetic
+  structures},\ }\href {https://doi.org/10.1103/PhysRevApplied.14.014025}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Appl.}\ }\textbf
+  {\bibinfo {volume} {14}},\ \bibinfo {pages} {014025} (\bibinfo {year}
+  {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kuang}\ and\ \citenamefont
+  {Miller}(2020)}]{Kuang2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Kuang}}\ and\ \bibinfo {author} {\bibfnamefont {O.~D.}\ \bibnamefont
+  {Miller}},\ }\bibfield  {title} {\bibinfo {title} {Computational bounds to
+  light--matter interactions via local conservation laws},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.125.263607} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {125}},\
+  \bibinfo {pages} {263607} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Molesky}\ \emph {et~al.}(2020)\citenamefont
+  {Molesky}, \citenamefont {Chao}, \citenamefont {Jin},\ and\ \citenamefont
+  {Rodriguez}}]{Molesky2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Molesky}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Chao}},
+  \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Jin}},\ and\ \bibinfo
+  {author} {\bibfnamefont {A.~W.}\ \bibnamefont {Rodriguez}},\ }\bibfield
+  {title} {\bibinfo {title} {Global {$\mathbb{T}$} operator bounds on
+  electromagnetic scattering: Upper bounds on far-field cross sections},\
+  }\href {https://doi.org/10.1103/PhysRevResearch.2.033172} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Res.}\ }\textbf {\bibinfo {volume}
+  {2}},\ \bibinfo {pages} {033172} (\bibinfo {year} {2020})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Gustafsson}\ \emph {et~al.}(2020)\citenamefont
+  {Gustafsson}, \citenamefont {Schab}, \citenamefont {Jelinek},\ and\
+  \citenamefont {Capek}}]{Gustafsson2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Gustafsson}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Schab}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Jelinek}},\ and\ \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Capek}},\ }\bibfield  {title}
+  {\bibinfo {title} {Upper bounds on absorption and scattering},\ }\href
+  {https://doi.org/10.1088/1367-2630/ab83d3} {\bibfield  {journal} {\bibinfo
+  {journal} {New J. Phys.}\ }\textbf {\bibinfo {volume} {22}},\ \bibinfo
+  {pages} {073013} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chao}\ \emph {et~al.}(2022)\citenamefont {Chao},
+  \citenamefont {Strekha}, \citenamefont {Kuate~Defo}, \citenamefont
+  {Molesky},\ and\ \citenamefont {Rodriguez}}]{Chao2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Chao}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Strekha}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Kuate~Defo}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Molesky}},\ and\ \bibinfo {author}
+  {\bibfnamefont {A.~W.}\ \bibnamefont {Rodriguez}},\ }\bibfield  {title}
+  {\bibinfo {title} {Physical limits in electromagnetism},\ }\href
+  {https://doi.org/10.1038/s42254-022-00468-w} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Rev. Phys.}\ }\textbf {\bibinfo {volume} {4}},\ \bibinfo
+  {pages} {543} (\bibinfo {year} {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gertler}\ \emph {et~al.}(2025)\citenamefont
+  {Gertler}, \citenamefont {Kuang}, \citenamefont {Christie}, \citenamefont
+  {Li},\ and\ \citenamefont {Miller}}]{Gertler2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Gertler}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Kuang}},
+  \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Christie}}, \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Li}},\ and\ \bibinfo {author}
+  {\bibfnamefont {O.~D.}\ \bibnamefont {Miller}},\ }\bibfield  {title}
+  {\bibinfo {title} {Many photonic design problems are sparse {QCQPs}},\ }\href
+  {https://doi.org/10.1126/sciadv.adl3237} {\bibfield  {journal} {\bibinfo
+  {journal} {Sci. Adv.}\ }\textbf {\bibinfo {volume} {11}},\ \bibinfo {pages}
+  {eadl3237} (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shor}(1987)}]{Shor1987}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.~Z.}\ \bibnamefont
+  {Shor}},\ }\bibfield  {title} {\bibinfo {title} {Quadratic optimization
+  problems},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Sov.
+  J. Comput. Syst. Sci.}\ }\textbf {\bibinfo {volume} {25}},\ \bibinfo {pages}
+  {1} (\bibinfo {year} {1987})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Goemans}\ and\ \citenamefont
+  {Williamson}(1995)}]{Goemans1995}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~X.}\ \bibnamefont
+  {Goemans}}\ and\ \bibinfo {author} {\bibfnamefont {D.~P.}\ \bibnamefont
+  {Williamson}},\ }\bibfield  {title} {\bibinfo {title} {Improved approximation
+  algorithms for maximum cut and satisfiability problems using semidefinite
+  programming},\ }\href {https://doi.org/10.1145/227683.227684} {\bibfield
+  {journal} {\bibinfo  {journal} {J. ACM}\ }\textbf {\bibinfo {volume} {42}},\
+  \bibinfo {pages} {1115} (\bibinfo {year} {1995})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Luo}\ \emph {et~al.}(2010)\citenamefont {Luo},
+  \citenamefont {Ma}, \citenamefont {So}, \citenamefont {Ye},\ and\
+  \citenamefont {Zhang}}]{Luo2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.-Q.}\ \bibnamefont
+  {Luo}}, \bibinfo {author} {\bibfnamefont {W.-K.}\ \bibnamefont {Ma}},
+  \bibinfo {author} {\bibfnamefont {A.~M.-C.}\ \bibnamefont {So}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Ye}},\ and\ \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Zhang}},\ }\bibfield  {title} {\bibinfo
+  {title} {Semidefinite relaxation of quadratic optimization problems},\ }\href
+  {https://doi.org/10.1109/MSP.2010.936019} {\bibfield  {journal} {\bibinfo
+  {journal} {IEEE Signal Process. Mag.}\ }\textbf {\bibinfo {volume} {27}},\
+  \bibinfo {pages} {20} (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Waldspurger}\ \emph {et~al.}(2015)\citenamefont
+  {Waldspurger}, \citenamefont {d'Aspremont},\ and\ \citenamefont
+  {Mallat}}]{Waldspurger2015}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Waldspurger}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {d'Aspremont}},\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Mallat}},\ }\bibfield  {title} {\bibinfo {title} {Phase recovery, {MaxCut}
+  and complex semidefinite programming},\ }\href
+  {https://doi.org/10.1007/s10107-013-0738-9} {\bibfield  {journal} {\bibinfo
+  {journal} {Math. Program.}\ }\textbf {\bibinfo {volume} {149}},\ \bibinfo
+  {pages} {47} (\bibinfo {year} {2015})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Boyd}\ and\ \citenamefont
+  {Vandenberghe}(2004)}]{Boyd2004}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Boyd}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Vandenberghe}},\ }\href {https://doi.org/10.1017/CBO9780511804441} {\emph
+  {\bibinfo {title} {Convex Optimization}}}\ (\bibinfo  {publisher} {Cambridge
+  University Press},\ \bibinfo {address} {Cambridge},\ \bibinfo {year}
+  {2004})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Overvig}\ \emph {et~al.}(2019)\citenamefont
+  {Overvig}, \citenamefont {Shrestha}, \citenamefont {Malek}, \citenamefont
+  {Lu}, \citenamefont {Stein}, \citenamefont {Zheng},\ and\ \citenamefont
+  {Yu}}]{Overvig2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~C.}\ \bibnamefont
+  {Overvig}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Shrestha}},
+  \bibinfo {author} {\bibfnamefont {S.~C.}\ \bibnamefont {Malek}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Lu}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Stein}}, \bibinfo {author} {\bibfnamefont
+  {C.}~\bibnamefont {Zheng}},\ and\ \bibinfo {author} {\bibfnamefont
+  {N.}~\bibnamefont {Yu}},\ }\bibfield  {title} {\bibinfo {title} {Dielectric
+  metasurfaces for complete and independent control of the optical amplitude
+  and phase},\ }\href {https://doi.org/10.1038/s41377-019-0201-7} {\bibfield
+  {journal} {\bibinfo  {journal} {Light Sci. Appl.}\ }\textbf {\bibinfo
+  {volume} {8}},\ \bibinfo {pages} {92} (\bibinfo {year} {2019})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Thibos}\ \emph {et~al.}(1992)\citenamefont {Thibos},
+  \citenamefont {Ye}, \citenamefont {Zhang},\ and\ \citenamefont
+  {Bradley}}]{Thibos1992}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~N.}\ \bibnamefont
+  {Thibos}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Ye}}, \bibinfo
+  {author} {\bibfnamefont {X.}~\bibnamefont {Zhang}},\ and\ \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Bradley}},\ }\bibfield  {title} {\bibinfo
+  {title} {The chromatic eye: a new reduced-eye model of ocular chromatic
+  aberration in humans},\ }\href {https://doi.org/10.1364/AO.31.003594}
+  {\bibfield  {journal} {\bibinfo  {journal} {Appl. Opt.}\ }\textbf {\bibinfo
+  {volume} {31}},\ \bibinfo {pages} {3594} (\bibinfo {year}
+  {1992})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Barten}(1999)}]{Barten1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~G.~J.}\
+  \bibnamefont {Barten}},\ }\href {https://doi.org/10.1117/3.353254} {\emph
+  {\bibinfo {title} {Contrast Sensitivity of the Human Eye and Its Effects on
+  Image Quality}}}\ (\bibinfo  {publisher} {SPIE Press},\ \bibinfo {address}
+  {Bellingham, WA},\ \bibinfo {year} {1999})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Watson}\ and\ \citenamefont
+  {Ahumada}(2008)}]{Watson2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~B.}\ \bibnamefont
+  {Watson}}\ and\ \bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont
+  {Ahumada}},\ }\bibfield  {title} {\bibinfo {title} {Predicting visual acuity
+  from wavefront aberrations},\ }\href {https://doi.org/10.1167/8.4.17}
+  {\bibfield  {journal} {\bibinfo  {journal} {J. Vis.}\ }\textbf {\bibinfo
+  {volume} {8}},\ \bibinfo {pages} {17} (\bibinfo {year} {2008})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Holladay}\ \emph {et~al.}(1991)\citenamefont
+  {Holladay}, \citenamefont {Lynn}, \citenamefont {Waring}, \citenamefont
+  {Gemmill}, \citenamefont {Keehn},\ and\ \citenamefont
+  {Fielding}}]{Holladay1991}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~T.}\ \bibnamefont
+  {Holladay}}, \bibinfo {author} {\bibfnamefont {M.~J.}\ \bibnamefont {Lynn}},
+  \bibinfo {author} {\bibfnamefont {G.~O.}\ \bibnamefont {Waring},
+  \bibfnamefont {III}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Gemmill}}, \bibinfo {author} {\bibfnamefont {G.~C.}\ \bibnamefont {Keehn}},\
+  and\ \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Fielding}},\
+  }\bibfield  {title} {\bibinfo {title} {The relationship of visual acuity,
+  refractive error, and pupil size after radial keratotomy},\ }\href
+  {https://doi.org/10.1001/archopht.1991.01080010072036} {\bibfield  {journal}
+  {\bibinfo  {journal} {Arch. Ophthalmol.}\ }\textbf {\bibinfo {volume}
+  {109}},\ \bibinfo {pages} {70} (\bibinfo {year} {1991})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Hickenbotham}\ \emph {et~al.}(2012)\citenamefont
+  {Hickenbotham}, \citenamefont {Tiruveedhula},\ and\ \citenamefont
+  {Roorda}}]{Hickenbotham2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Hickenbotham}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Tiruveedhula}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Roorda}},\ }\bibfield  {title} {\bibinfo {title} {Comparison of spherical
+  aberration and small-pupil profiles in improving depth of focus for
+  presbyopic corrections},\ }\href {https://doi.org/10.1016/j.jcrs.2012.07.028}
+  {\bibfield  {journal} {\bibinfo  {journal} {J. Cataract Refract. Surg.}\
+  }\textbf {\bibinfo {volume} {38}},\ \bibinfo {pages} {2071} (\bibinfo {year}
+  {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Tabernero}\ \emph {et~al.}(2011)\citenamefont
+  {Tabernero}, \citenamefont {Schwarz}, \citenamefont {Fern{\'a}ndez},\ and\
+  \citenamefont {Artal}}]{Tabernero2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Tabernero}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Schwarz}},
+  \bibinfo {author} {\bibfnamefont {E.~J.}\ \bibnamefont {Fern{\'a}ndez}},\
+  and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Artal}},\ }\bibfield
+   {title} {\bibinfo {title} {Binocular visual simulation of a corneal inlay to
+  increase depth of focus},\ }\href {https://doi.org/10.1167/iovs.10-6436}
+  {\bibfield  {journal} {\bibinfo  {journal} {Invest. Ophthalmol. Vis. Sci.}\
+  }\textbf {\bibinfo {volume} {52}},\ \bibinfo {pages} {5273} (\bibinfo {year}
+  {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kim}\ \emph {et~al.}(2017)\citenamefont {Kim},
+  \citenamefont {Park}, \citenamefont {Park},\ and\ \citenamefont
+  {Chun}}]{Kim2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~S.}\ \bibnamefont
+  {Kim}}, \bibinfo {author} {\bibfnamefont {I.~K.}\ \bibnamefont {Park}},
+  \bibinfo {author} {\bibfnamefont {Y.~K.}\ \bibnamefont {Park}},\ and\
+  \bibinfo {author} {\bibfnamefont {Y.~S.}\ \bibnamefont {Chun}},\ }\bibfield
+  {title} {\bibinfo {title} {Comparison of objective and subjective changes
+  induced by multiple-pinhole glasses and single-pinhole glasses},\ }\href
+  {https://doi.org/10.3346/jkms.2017.32.5.850} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Korean Med. Sci.}\ }\textbf {\bibinfo {volume} {32}},\ \bibinfo
+  {pages} {850} (\bibinfo {year} {2017})}\BibitemShut {NoStop}%
+\end{thebibliography}%

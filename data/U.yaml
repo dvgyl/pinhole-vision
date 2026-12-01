@@ -1,0 +1,90 @@
+{
+  "about": "Outside data sets for studies/aperture_law.py: sources, digitization, the aperture of each set, and the confounds. This file is YAML written in JSON syntax, so the study reads it with the json module. Each CSV holds two digitizations of every curve (columns _A and _B).",
+  "rules": {
+    "accommodation": "Use only defocus that accommodation cannot correct: plus lenses (myopic defocus) in phakic eyes, either sign in pseudophakic or cyclopleged eyes.",
+    "in_focus": "The best measured mean of a curve is its in-focus value. It sets the floor of the law: MAR^2 = max(MAR0^2, (a lambda/d)^2) + (b M d)^2.",
+    "aperture": "d is the diameter of the aperture's image in the entrance pupil, that is, the aperture as seen from outside the eye.",
+    "centre": "For a curve with both signs of defocus, M = |lens - c|, and c is fitted together with b. A one-sided curve uses the lens power as M (the plan), with M = lens - 0.25 D as a variant where the chart was at 4 m.",
+    "value": "The value of a point is the mean of digitizations A and B; where B is missing or flagged as hidden, it is A."
+  },
+  "sets": {
+    "inlay": {
+      "file": "U_inlay.csv",
+      "source": "FDA PMA P120023 (KAMRA corneal inlay). A: professional labeling, Fig. 5, page 27 (vector chart). B: Summary of Safety and Effectiveness Data, Fig. 2, page 40 (raster copy of the same chart, with a histogram of the share of eyes worse than 1.0 logMAR).",
+      "eyes": 114,
+      "visits": "before the implant and 12 months after it",
+      "aperture_mm": 1.6,
+      "outer_diameter_mm": 3.8,
+      "annulus_transmission": 0.05,
+      "perforations": 8400,
+      "pocket_depth_mm": [0.2, 0.25],
+      "test_distance_m": 4.0,
+      "imputed_logmar": 1.3,
+      "side": "plus lenses only (the subjects are presbyopes aged 45 to 60, so minus lenses can be partly corrected by accommodation)",
+      "pupil_fda": {
+        "measured_mean_mm": null,
+        "text": "Defocus curve subgroup: 'a sample size of 30 subjects was proposed based on 10 subjects in each of three groups composed of small (<=2.5 mm), medium (>2.5 and <4.0 mm) and large (>=4.0 mm) pupil sizes as measured under the defocus test conditions.' (Summary, page 11.) The files give no measured pupil for the 114 eyes and no defocus curve split by pupil.",
+        "strata_mm": [2.5, 4.0]
+      },
+      "confounds": [
+        "The opaque annulus ends at 3.8 mm, so a pupil larger than 3.8 mm passes light round the inlay.",
+        "About 8400 micro-perforations pass about 5% of the light through the annulus.",
+        "An eye that read no letter of the 4 m chart was given 1.3 logMAR (Summary, page 38). The histogram gives the share of such eyes; before the implant it is 19% at +3 D and 74% at +4 D.",
+        "The chart was at 4 m with the refraction for optical infinity in place and not adjusted (Summary, page 38). A plus lens L then gives a myopic defocus of L - 0.25 D.",
+        "The FDA gives no pupil size for the 114 eyes, so the pupil of test T34 cannot come from the FDA text."
+      ],
+      "digitization": "A: the 21 vertices of each curve's vector path; the marker centres agree with them within 0.003 logMAR. B: marker centres found by colour and a morphological opening of the raster; markers hidden under the other curve's markers are flagged (pre_B_hidden, post_B_hidden) and are not used to judge the agreement."
+    },
+    "lens": {
+      "file": "U_lens.csv",
+      "source": "FDA PMA P210005 (IC-8 Apthera small-aperture intraocular lens), Summary of Safety and Effectiveness Data. A: Fig. 3, page 54 (mean, 95% CI). B: Fig. 4, page 55 (mean, 1 SD).",
+      "eyes": 340,
+      "visit": "3 months after surgery, monocular, distance-corrected, 100% contrast ETDRS chart at 4 m with the manifest refraction in place (no infinity adjustment)",
+      "aperture_mm": 1.36,
+      "outer_diameter_mm": 3.23,
+      "perforations": 3200,
+      "aperture_depth_mm": [4.25, 5.25],
+      "side": "both signs (pseudophakic eyes do not accommodate)",
+      "text_check": "The FDA text gives the negative crossing of 0.2 logMAR at -1.99 D.",
+      "confounds": [
+        "The aperture sits in the lens, about 4.25 to 5.25 mm behind the corneal vertex (assumed range), so its entrance-pupil image is larger than 1.36 mm.",
+        "The ring ends at 3.23 mm in the lens plane, so a large pupil can pass light round it.",
+        "The anterior lens surface has negative spherical aberration, and the curve is not symmetric about its best point.",
+        "The charts draw the +-0.25 D points at +-0.20 D; the data keep the protocol value."
+      ],
+      "pupil_split": "Figs 6 and 7 of the same summary split the lens eyes and the fellow eyes by pupil (<=2.5, 2.5 to 4, >=4 mm). Their open markers did not digitize reliably, so they are not in this file.",
+      "digitization": "Filled circles found by a morphological opening of the dark pixels; axis calibrated from its tick marks."
+    },
+    "aopupil": {
+      "file": "U_aopupil.csv",
+      "source": "Hickenbotham A, Tiruveedhula P, Roorda A. J Cataract Refract Surg 38, 2071 (2012), doi:10.1016/j.jcrs.2012.07.028, open copy PMC3511607. Fig. 3: 2.0 mm pupil; Fig. 2: 5.0 mm pupil.",
+      "eyes": 13,
+      "aperture_mm": [2.0, 5.0],
+      "wavelength_um": 0.84,
+      "side": "both signs (cyclopleged with tropicamide 1%)",
+      "conditions": "Adaptive optics corrects all aberrations; an artificial aperture conjugate to the pupil sets the pupil; tumbling E projected with an 840 nm scanning laser ophthalmoscope; defocus by trial lenses; 4-alternative forced choice, 62.5% threshold.",
+      "text_check": "Text: 2.0 mm pupil 0.012 logMAR at focus and 0.061 mean over the 7 points; 5.0 mm pupil -0.218 at focus and 0.156 mean. The digitized 5.0 mm means average 0.116, not 0.156, while the value at focus matches; the mean in the text must use another average.",
+      "confounds": [
+        "Monochromatic infrared stimulus and corrected aberrations: no chromatic blur and no aberrations, unlike a natural eye.",
+        "Retinal illuminance falls about 5 times from the 5.0 mm to the 2.0 mm pupil (the beam is slightly Gaussian).",
+        "Young subjects (28 +- 7 years); defocus only to +-1.5 D."
+      ],
+      "digitization": "A: the two blue line segments next to each point, fitted and extended to the point. B: the midpoint of the two caps of the 1 SD error bar."
+    },
+    "tabernero": {
+      "file": "U_tabernero.csv",
+      "source": "Tabernero J, Schwarz C, Fernandez EJ, Artal P. Invest Ophthalmol Vis Sci 52, 5273 (2011), doi:10.1167/iovs.10-6436. A: Fig. 4, left panel. B: Fig. 3, left column, dashed mean line.",
+      "eyes": 3,
+      "aperture_mm": [1.5, 4.0],
+      "side": "object vergence -0.5 to +3 D; positive is a nearer object",
+      "conditions": "Adaptive optics binocular simulator; artificial pupils conjugate to the pupil plane; defocus made by a phase modulator; photopic, 100% contrast tumbling E.",
+      "excluded_from_b": "Accommodation was not paralysed in subjects 2 and 3, and subject 1 had tropicamide 0.1% only. Positive vergence is the side that accommodation corrects, so the rule 'accommodation' excludes this set from the tests of b.",
+      "digitization": "Read by eye on a 3x enlargement with a 0.05 logMAR grid (charts with lines as thick as the markers). About +-0.03 logMAR."
+    }
+  },
+  "needs_a_person": [
+    {"source": "Atchison DA, Smith G, Efron N. The effect of pupil size on visual acuity in uncorrected and corrected myopia. Am J Optom Physiol Opt 56, 315-323 (1979)", "doi": "10.1097/00006324-197905000-00006", "why": "artificial pupils 1 to 8 mm, uncorrected myopes 0.75 to 7.5 D, 22 subjects; no open copy found"},
+    {"source": "Tucker J, Charman WN. The depth-of-focus of the human eye for Snellen letters. Am J Optom Physiol Opt 52, 3-21 (1975)", "doi": "10.1097/00006324-197501000-00002", "why": "artificial pupils and defocus; no open copy found"},
+    {"source": "Ang RE. Visual outcomes following cataract surgery and implantation of a small-aperture intraocular lens. Clin Ophthalmol 20, 1-11 (2026)", "doi": "10.2147/OPTH.S571174", "why": "a 2025 to 2026 study that may give the range of defocus at 0.2 logMAR; not read"}
+  ]
+}

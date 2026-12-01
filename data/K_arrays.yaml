@@ -1,0 +1,54 @@
+{
+  "about": "Published values of two trials of multiple-pinhole glasses, for studies/array_tests.py. This file is YAML written in JSON syntax, so the study reads it with the json module. Values are group means (and SD) as printed in the papers.",
+  "glasses": {
+    "source": "Kim et al. 2014, Methods and Fig. 1; Kim et al. 2017, Methods. Both trials used the same commercial glasses.",
+    "hole_mm": 0.9,
+    "holes_per_lens": 125,
+    "layout": "11 horizontal rows, each row shifted by half a spacing; 3 mm horizontally and vertically, 3.5 mm diagonally (printed). The model uses rows 3 mm apart with a 3 mm pitch (studies/_shared.py TRAY); its diagonal is 3.35 mm.",
+    "cell_mm2": 9.0
+  },
+  "kim2017": {
+    "source": "Kim WS, Park IK, Park YK, Chun YS. J Korean Med Sci 32(5):850-857 (2017), Tables 1 to 4.",
+    "subjects": 36,
+    "age_mean": 33.1,
+    "se_mean_D": -2.7,
+    "luminance_cd_m2": 85.0,
+    "pupil_mm": {"baseline": [3.5, 0.4], "single": [5.9, 0.4], "multi": [5.3, 0.5]},
+    "dof_D": {"baseline": [2.39, 1.27], "single": [3.27, 1.27], "multi": [3.09, 1.09]},
+    "dof_step_D": 0.25,
+    "dof_criterion": "range of lens defocus with distance acuity 20/25 or better",
+    "cs_frequencies_cpd": [3, 6, 12, 18],
+    "cs_log": {
+      "baseline": [[1.80, 0.11], [1.96, 0.17], [1.60, 0.18], [1.21, 0.22]],
+      "single": [[1.58, 0.15], [1.78, 0.18], [1.26, 0.20], [0.74, 0.22]],
+      "multi": [[1.57, 0.18], [1.72, 0.23], [1.36, 0.18], [0.77, 0.19]]
+    },
+    "cs_chart": "CSV-1000E at 2.5 m, 85 cd/m2"
+  },
+  "kim2014": {
+    "source": "Kim WS, Park IK, Chun YS. Invest Ophthalmol Vis Sci 55(10):6679-6685 (2014), Tables 1 and 3.",
+    "subjects": 48,
+    "age_mean": 35.5,
+    "se_mean_D": -2.4,
+    "luminance_cd_m2": 85.0,
+    "pupil_mm": {"baseline": [3.6, 0.5], "multi": [6.0, 0.5]},
+    "pupil_note": "The pupil behind the glasses was read from a ruler on the frame (approximate). Bare pupils were measured with a WASCA analyser.",
+    "mesopic_bare": [6.2, 0.6],
+    "mesopic_L": 5.0,
+    "mesopic_note": "Control in the same eyes: bare pupil (WASCA) at 5 cd/m2. The paper finds no significant difference from the pupil behind the glasses at 85 cd/m2, where about 6 cd/m2 reaches the eye.",
+    "dof_D": {"baseline": [2.60, 1.66], "multi": [3.90, 1.68]},
+    "dof_step_D": 0.5,
+    "dof_criterion": "range of lens defocus with distance acuity 20/25 or better",
+    "cs_frequencies_cpd": [3, 6, 12, 18],
+    "cs_log": {
+      "baseline": [[1.81, 0.17], [2.10, 0.15], [1.78, 0.15], [1.33, 0.19]],
+      "multi": [[1.60, 0.22], [1.78, 0.15], [1.30, 0.19], [0.87, 0.20]]
+    },
+    "cs_chart": "CSV-1000E at 2.5 m, 85 cd/m2"
+  },
+  "assumptions": {
+    "in_focus": "Contrast sensitivity is modelled in focus (M = 0). The papers do not state the refraction during the test. The baseline values are normal for corrected adults, and an uncorrected eye of -2.4 D would see almost nothing at 18 cpd, so the eyes were very probably corrected or accommodated.",
+    "accommodation": "No cycloplegia in either trial. Minus lenses in the defocus test can be cleared by accommodation, so the measured depth of focus includes accommodation.",
+    "positions": "The 125-hole arm is the mean over 36 pupil positions on one period of the hole layout (a 6 x 6 grid of cell centres on the 3 mm x 6 mm period)."
+  }
+}
