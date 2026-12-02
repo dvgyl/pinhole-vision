@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{38}%
+\begin{thebibliography}{40}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -253,6 +253,19 @@
   {\bibfield  {journal} {\bibinfo  {journal} {ACM Trans. Graph.}\ }\textbf
   {\bibinfo {volume} {28}},\ \bibinfo {pages} {97} (\bibinfo {year}
   {2009})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bagheri}\ \emph {et~al.}(2009)\citenamefont
+  {Bagheri}, \citenamefont {Silveira},\ and\ \citenamefont
+  {Barbastathis}}]{Bagheri2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Bagheri}}, \bibinfo {author} {\bibfnamefont {P.~E.~X.}\ \bibnamefont
+  {Silveira}},\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Barbastathis}},\ }\bibfield  {title} {\bibinfo {title}
+  {Signal-to-noise-ratio limit to the depth-of-field extension for imaging
+  systems with an arbitrary pupil function},\ }\href
+  {https://doi.org/10.1364/JOSAA.26.000895} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Opt. Soc. Am. A}\ }\textbf {\bibinfo {volume} {26}},\ \bibinfo
+  {pages} {895} (\bibinfo {year} {2009})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Cossairt}\ \emph {et~al.}(2013)\citenamefont
   {Cossairt}, \citenamefont {Gupta},\ and\ \citenamefont
   {Nayar}}]{Cossairt2013}%
@@ -416,22 +429,14 @@
   {\bibinfo {title} {Convex Optimization}}}\ (\bibinfo  {publisher} {Cambridge
   University Press},\ \bibinfo {address} {Cambridge},\ \bibinfo {year}
   {2004})\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Guichard}\ \emph {et~al.}(2009)\citenamefont
-  {Guichard}, \citenamefont {Nguyen}, \citenamefont {Tessi{\`e}res},
-  \citenamefont {Pyanet}, \citenamefont {Tarchouna},\ and\ \citenamefont
-  {Cao}}]{Guichard2009}%
+\bibitem [{\citenamefont {Candy}(2019)}]{Candy2019}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
-  {Guichard}}, \bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
-  {Nguyen}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
-  {Tessi{\`e}res}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Pyanet}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Tarchouna}},\
-  and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Cao}},\ }\bibfield
-  {title} {\bibinfo {title} {Extended depth-of-field using sharpness transport
-  across color channels},\ }in\ \href {https://doi.org/10.1117/12.805915}
-  {\emph {\bibinfo {booktitle} {Digital Photography V}}},\ \bibinfo {series}
-  {Proc. SPIE}, Vol.\ \bibinfo {volume} {7250}\ (\bibinfo {year} {2009})\ p.\
-  \bibinfo {pages} {72500N}\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Candy}},\ }\bibfield  {title} {\bibinfo {title} {Multi-scale bilinear
+  restriction estimates for general phases},\ }\href
+  {https://doi.org/10.1007/s00208-019-01841-4} {\bibfield  {journal} {\bibinfo
+  {journal} {Math. Ann.}\ }\textbf {\bibinfo {volume} {375}},\ \bibinfo {pages}
+  {777} (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Overvig}\ \emph {et~al.}(2019)\citenamefont
   {Overvig}, \citenamefont {Shrestha}, \citenamefont {Malek}, \citenamefont
   {Lu}, \citenamefont {Stein}, \citenamefont {Zheng},\ and\ \citenamefont
@@ -449,6 +454,22 @@
   {journal} {\bibinfo  {journal} {Light Sci. Appl.}\ }\textbf {\bibinfo
   {volume} {8}},\ \bibinfo {pages} {92} (\bibinfo {year} {2019})}\BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Guichard}\ \emph {et~al.}(2009)\citenamefont
+  {Guichard}, \citenamefont {Nguyen}, \citenamefont {Tessi{\`e}res},
+  \citenamefont {Pyanet}, \citenamefont {Tarchouna},\ and\ \citenamefont
+  {Cao}}]{Guichard2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Guichard}}, \bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
+  {Nguyen}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Tessi{\`e}res}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Pyanet}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Tarchouna}},\
+  and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Cao}},\ }\bibfield
+  {title} {\bibinfo {title} {Extended depth-of-field using sharpness transport
+  across color channels},\ }in\ \href {https://doi.org/10.1117/12.805915}
+  {\emph {\bibinfo {booktitle} {Digital Photography V}}},\ \bibinfo {series}
+  {Proc. SPIE}, Vol.\ \bibinfo {volume} {7250}\ (\bibinfo {year} {2009})\ p.\
+  \bibinfo {pages} {72500N}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Thibos}\ \emph {et~al.}(1992)\citenamefont {Thibos},
   \citenamefont {Ye}, \citenamefont {Zhang},\ and\ \citenamefont
   {Bradley}}]{Thibos1992}%

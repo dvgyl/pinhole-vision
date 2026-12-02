@@ -1,7 +1,8 @@
 """Write numbers_extra.tex and table_summary.tex from the verified result files.
 
 Run: python paper/make_tables.py
-The script reads results/edof_bounds.json, results/aperture_law.json, and results/continuum/*.json.
+The script reads results/edof_bounds.json, results/aperture_law.json, results/continuum/*.json,
+and results/unsigned/summary.json.
 It uses the standard library only. numbers.tex (written by make_figures.py) stays unchanged.
 
 Certified bounds use directed rounding. A lower bound is rounded down and an upper bound is rounded up.
@@ -9,12 +10,14 @@ Thus each printed value stays a true bound.
 """
 import json
 import math
-from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "results"
 CONTINUUM = RESULTS / "continuum"
+UNSIGNED = RESULTS / "unsigned"
 
 
 def lsq_slope(xs, ys):
@@ -41,6 +44,13 @@ def down(value, places):
 
 def up(value, places):
     return directed(value, places, ROUND_CEILING)
+
+
+def exp10(n):
+    """LaTeX power of ten for a photon count, for example 10^{4} or 3\\times10^{3}."""
+    e = int(round(math.log10(n)))
+    m = n / 10**e
+    return f"10^{{{e}}}" if abs(m - 1.0) < 1e-9 else f"{m:.0f}\\times10^{{{e}}}"
 
 
 def continuum_macros(lam_mm, radius_mm):
@@ -167,6 +177,143 @@ def continuum_macros(lam_mm, radius_mm):
     }
 
 
+def unsigned_macros(printed, e2e, lam_mm, radius_mm):
+    """Macros for the unsigned transfer and the depth-known Wiener decoder, from results/unsigned/summary.json.
+
+    printed: the macros made before this call. Each printed signed threshold must stay true for the unsigned transfer.
+    e2e: the Table I designs of results/edof_bounds.json.
+    Certified bounds use directed rounding. Sampled values and exact values use nearest rounding.
+    """
+    data = json.loads((UNSIGNED / "summary.json").read_text())
+
+    # Energy law at 16 cycles per degree: the passive-to-lossless ratio of squared-transfer energy.
+    energy = data["energy16"]
+    cap = energy["exact_phase_and_general_cap"]
+    freq = 16.0 * 180.0 / math.pi  # cycles per radian
+    x = lam_mm * freq / (2.0 * radius_mm)
+    assert abs(x - float(cap["x"])) < 1e-12
+    chord_energy = 8.0 * (1.0 - x) ** 2 * (2.0 + x) / 3.0  # D_x, in units of the pupil radius
+    phase_energy = chord_energy / (freq * math.pi**2 * radius_mm * 1e-3)  # diopters
+    assert abs(phase_energy - float(cap["phase_U2_D_upper"])) < 1e-12, "the disc energy does not match the closed form"
+    assert abs(float(cap["signed_ratio_upper"]) - 1.0 / math.sqrt(1.0 - x * x)) < 1e-12
+    energy_lo, energy_hi = Decimal(energy["radial_witness"]["witness_ratio_lower"]), Decimal(str(energy["all_passive_upper"]["upper"]))
+    assert 1 < energy_lo < energy_hi < Decimal(cap["signed_ratio_upper"])
+    assert (energy_hi - 1) * 100 < Decimal(printed["RadBudgetGainPct"]), "the energy cap is not below the printed signed cap"
+
+    # Slit: exact limit of the passive-to-lossless ratio, and the tested pupils at a 12 D span.
+    slit = data["slit"]
+    assert f"{slit['frequency_cpd']:.2f}" == printed["OneDFreq"]
+    x_slit = Fraction(slit["grid_shift_m"]).limit_denominator(10**6) / Fraction(2 * radius_mm * 1e-3).limit_denominator(10**6)
+    longest_chain = math.ceil(1 / x_slit)
+    limit_squared = (1 - Fraction(1, longest_chain)) / (1 - x_slit)
+    assert limit_squared == Fraction(768, 767)
+    limit_ratio = math.sqrt(limit_squared)
+    assert abs(limit_ratio - slit["asymptotic_ratio"]) < 1e-12
+    cells = {n: slit["witnesses"][f"12_{n}"] for n in (128, 256)}  # continuum replays
+    slit_cells = max(cells, key=lambda n: cells[n]["passive"]["lower"])
+    passive = cells[slit_cells]["passive"]
+    lossless = max((w[k] for w in cells.values() for k in ("phase", "mixture")), key=lambda w: w["lower"])
+    assert lossless["T"] == 1.0 and passive["lower"] > lossless["point_upper"]
+    slit_gain_hi = Decimal(str(passive["point_upper"])) / Decimal(str(lossless["lower"])) - 1
+    assert slit_gain_hi + 1 < Decimal(printed["CtmSlitRatio"])
+
+    # Bands that end near the diffraction cutoff: witness lower bound over the certified unsigned upper bound.
+    cutoff = {}
+    for row in data["near_cutoff"]:
+        upper = Decimal(row["chosen_upper"])
+        assert upper <= Decimal(row["open_upper"]), "the selected bound is above the open overlap"
+        with localcontext() as context:
+            context.prec = 80  # the result file holds more digits than the default context
+            ratio = Decimal(row["witness_lower"]) / upper
+        assert ratio >= Decimal(row["ratio_lower"]) > 1, "a near-cutoff ratio is above its inputs"
+        cutoff[float(row["D"])] = (row, Decimal(row["ratio_lower"]))
+    assert sorted(cutoff) == [0.5, 1.0, 2.0, 4.0]
+    assert cutoff[0.5][0]["F"] == cutoff[1.0][0]["F"] == printed["CtmWideBand"]
+    assert cutoff[2.0][0]["F"] == printed["CtmWideTwoDBand"]
+    assert f"{2 * float(cutoff[4.0][0]['x_lower']):g}" == printed["CtmWideFourDShift"]
+    wide = {
+        "UnsWideHalfD": down(cutoff[0.5][1], 2),
+        "UnsWideOneD": down(cutoff[1.0][1], 2),
+        "UnsWideTwoD": down(cutoff[2.0][1], 2),
+        "UnsWideFourD": down(cutoff[4.0][1], 1),
+    }
+    for name, value in wide.items():
+        signed_name = name.replace("Uns", "Ctm")
+        assert Decimal(value) >= Decimal(printed[signed_name]), f"\\{signed_name} does not hold for the unsigned transfer"
+
+    # Small span: the unsigned two-depth bound uses the certificate of the signed endpoint theorem.
+    small = data["small_span"]
+    signed_cert = json.loads((CONTINUUM / "r1_disc.json").read_text())["certificate"]
+    assert small["source_certificate"] == signed_cert
+    assert small["variation"]["clear"] < float(signed_cert["phase_upper"]) < float(signed_cert["hybrid_lower"])
+
+    # 4 to 16 cycles per degree at a 4 D span: sampled searches of asymmetric pupils.
+    practical = data["practical"]
+    published = practical["published"]
+    assert published["band_cpd"] == [4, 16] and published["span_D"] == 4
+    mix_lo = published["physical_lossless_mixture_lower"]
+    mix_point = practical["radial_chord_replay"]["mixture"]["point"]
+    assert down(mix_lo, 5) == printed["CtmMixLo"] and mix_lo <= mix_point
+    starts = [practical[k] for k in ("refined_start_1", "refined_start_2")]
+    asym_phase = max(starts, key=lambda r: r["offgrid"]["phase"]["unsigned"])
+    asym_abs = max(starts, key=lambda r: r["offgrid"]["hybrid"]["unsigned"])
+    asym_mix = max(practical["two_mask_lossless_mixtures"].values(), key=lambda r: r["offgrid"]["mixture"]["unsigned"])
+    u_phase, u_abs = asym_phase["offgrid"]["phase"]["unsigned"], asym_abs["offgrid"]["hybrid"]["unsigned"]
+    u_mix = asym_mix["offgrid"]["mixture"]["unsigned"]
+    assert mix_point < u_phase < u_mix < u_abs, "the sampled unsigned order changed"
+    signed_static = max(asym_phase["fft"]["phase"]["signed"], asym_abs["fft"]["hybrid"]["signed"])
+    assert signed_static < 0
+
+    # Depth-known and depth-invariant Wiener errors (worst depth).
+    sensor = data["sensor"]
+    assert sensor["fine_grid"]["pad"] == int(printed["TaskGridPad"])
+    assert sensor["fine_grid"]["depths"] == int(printed["TaskDepths"])
+    table_ph, table_hyb = sensor["table_I"]["radial_phase"], sensor["table_I"]["radial_cx_hyb"]
+    worst = lambda mask, n, decoder: mask["photons"][str(n)][decoder]["worst"]
+    for key, mask in (("radial_phase", table_ph), ("radial_cx_hyb", table_hyb)):
+        replay = e2e[key]["wiener_poly_disp"]["10000"]["worst"]
+        assert abs(worst(mask, 10000, "invariant") - replay) < 1e-9, "the Table I replay does not match"
+    assert worst(table_ph, 10000, "known") < worst(table_hyb, 10000, "known")
+    assert worst(table_hyb, 10000, "invariant") < worst(table_ph, 10000, "invariant")
+    opt_ph, opt_ab = sensor["directly_optimized_radial"]["phase"], sensor["directly_optimized_radial"]["hybrid"]
+    assert opt_ph["T"] == 1.0 and opt_ab["T"] < 1.0
+    counts = sorted(int(n) for n in opt_ph["photons"])
+    phase_leads = [n for n in counts if worst(opt_ph, n, "known") < worst(opt_ab, n, "known")]
+    assert phase_leads and phase_leads == counts[: len(phase_leads)], "there is more than one crossover"
+    absorbing_leads = counts[len(phase_leads) :]
+    assert 10000 in absorbing_leads and counts[0] == 10 and counts[-1] == 100000
+    known_ph, known_ab = worst(opt_ph, 10000, "known"), worst(opt_ab, 10000, "known")
+    assert known_ab < known_ph < worst(table_ph, 10000, "known")
+
+    return {
+        "UnsEnergyLo": down(energy_lo, 5),
+        "UnsEnergyHi": up(energy_hi, 4),
+        "UnsEnergyGainPct": up((energy_hi - 1) * 100, 2),
+        "UnsSlitLimitRatio": f"{limit_ratio:.5f}",
+        "UnsSlitGainPct": up(slit_gain_hi * 100, 2),
+        "UnsSlitCells": f"{slit_cells}",
+        **wide,
+        "UnsWideOneDCert": down(cutoff[1.0][1], 5),
+        "UnsMixPoint": f"{mix_point:.5f}",
+        "UnsAsymPhase": f"{u_phase:.4f}",
+        "UnsAsymMix": f"{u_mix:.4f}",
+        "UnsAsymAbs": f"{u_abs:.4f}",
+        "UnsAsymAbsT": f"{asym_abs['offgrid']['hybrid']['T']:.3f}",
+        "UnsAsymSigned": up(signed_static, 2),
+        "DkRings": f"{sensor['training_grid']['rings']}",
+        "DkTabPh": f"{worst(table_ph, 10000, 'known'):.4f}",
+        "DkTabHyb": f"{worst(table_hyb, 10000, 'known'):.4f}",
+        "DkTabInvPh": f"{worst(table_ph, 10000, 'invariant'):.3f}",
+        "DkTabInvHyb": f"{worst(table_hyb, 10000, 'invariant'):.3f}",
+        "DkOptPh": f"{known_ph:.5f}",
+        "DkOptAb": f"{known_ab:.5f}",
+        "DkOptT": f"{opt_ab['T']:.3f}",
+        "DkOptGainPct": f"{(1.0 - known_ab / known_ph) * 100.0:.2f}",
+        "DkCrossLo": f"{phase_leads[-1]}",
+        "DkCrossHi": exp10(absorbing_leads[0]),
+    }
+
+
 def main():
     eb = json.loads((RESULTS / "edof_bounds.json").read_text())
     ap = json.loads((RESULTS / "aperture_law.json").read_text())
@@ -236,11 +383,6 @@ def main():
     t35 = ap["tests"]["T35_fixed_constants"]["plan"]
     b_sets = ap["tests"]["T37_one_constant"]["b"]
 
-    def exp10(n):
-        e = int(round(math.log10(n)))
-        m = n / 10**e
-        return f"10^{{{e}}}" if abs(m - 1.0) < 1e-9 else f"{m:.0f}\\times10^{{{e}}}"
-
     macros = {
         "OneDN": "64",
         "OneDFreq": f"{one_d[4.0]['q_cpd']:.2f}",
@@ -307,9 +449,10 @@ def main():
         "ClinBRatio": f"{b_sets['ao_pupil_2mm'] / law['b']:.2f}",
     }
     macros.update(continuum_macros(lam_mm, radius_mm))
+    macros.update(unsigned_macros(macros, e2e, lam_mm, radius_mm))
     lines = [
         "% Auto-generated by paper/make_tables.py from results/edof_bounds.json, results/aperture_law.json,",
-        "% and results/continuum/*.json. Do not edit by hand.",
+        "% results/continuum/*.json, and results/unsigned/summary.json. Do not edit by hand.",
     ]
     lines += [f"\\newcommand{{\\{name}}}{{{value}}}" for name, value in macros.items()]
     (HERE / "numbers_extra.tex").write_text("\n".join(lines) + "\n")
