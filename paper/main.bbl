@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{39}%
+\begin{thebibliography}{38}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -191,6 +191,20 @@
   {journal} {\bibinfo  {journal} {ACM Trans. Graph.}\ }\textbf {\bibinfo
   {volume} {37}},\ \bibinfo {pages} {114} (\bibinfo {year} {2018})}\BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Lin}\ \emph {et~al.}(2018)\citenamefont {Lin},
+  \citenamefont {Groever}, \citenamefont {Capasso}, \citenamefont {Rodriguez},\
+  and\ \citenamefont {Lon{\v{c}}ar}}]{Lin2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Lin}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Groever}},
+  \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Capasso}}, \bibinfo
+  {author} {\bibfnamefont {A.~W.}\ \bibnamefont {Rodriguez}},\ and\ \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Lon{\v{c}}ar}},\ }\bibfield
+  {title} {\bibinfo {title} {Topology-optimized multilayered metaoptics},\
+  }\href {https://doi.org/10.1103/PhysRevApplied.9.044030} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Appl.}\ }\textbf {\bibinfo
+  {volume} {9}},\ \bibinfo {pages} {044030} (\bibinfo {year}
+  {2018})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {H{\"a}usler}(1972)}]{Hausler1972}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
@@ -251,22 +265,6 @@
   {\bibfield  {journal} {\bibinfo  {journal} {IEEE Trans. Image Process.}\
   }\textbf {\bibinfo {volume} {22}},\ \bibinfo {pages} {447} (\bibinfo {year}
   {2013})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Guichard}\ \emph {et~al.}(2009)\citenamefont
-  {Guichard}, \citenamefont {Nguyen}, \citenamefont {Tessi{\`e}res},
-  \citenamefont {Pyanet}, \citenamefont {Tarchouna},\ and\ \citenamefont
-  {Cao}}]{Guichard2009}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
-  {Guichard}}, \bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
-  {Nguyen}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
-  {Tessi{\`e}res}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Pyanet}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Tarchouna}},\
-  and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Cao}},\ }\bibfield
-  {title} {\bibinfo {title} {Extended depth-of-field using sharpness transport
-  across color channels},\ }in\ \href {https://doi.org/10.1117/12.805915}
-  {\emph {\bibinfo {booktitle} {Digital Photography V}}},\ \bibinfo {series}
-  {Proc. SPIE}, Vol.\ \bibinfo {volume} {7250}\ (\bibinfo {year} {2009})\ p.\
-  \bibinfo {pages} {72500N}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Angeris}\ \emph {et~al.}(2019)\citenamefont
   {Angeris}, \citenamefont {Vu{\v{c}}kovi{\'c}},\ and\ \citenamefont
   {Boyd}}]{Angeris2019}%
@@ -294,6 +292,17 @@
   {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Appl.}\ }\textbf
   {\bibinfo {volume} {14}},\ \bibinfo {pages} {014025} (\bibinfo {year}
   {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shim}\ \emph {et~al.}(2020)\citenamefont {Shim},
+  \citenamefont {Chung},\ and\ \citenamefont {Miller}}]{Shim2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Shim}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Chung}},\ and\
+  \bibinfo {author} {\bibfnamefont {O.~D.}\ \bibnamefont {Miller}},\ }\bibfield
+   {title} {\bibinfo {title} {Maximal free-space concentration of
+  electromagnetic waves},\ }\href
+  {https://doi.org/10.1103/PhysRevApplied.14.014007} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Appl.}\ }\textbf {\bibinfo {volume} {14}},\
+  \bibinfo {pages} {014007} (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kuang}\ and\ \citenamefont
   {Miller}(2020)}]{Kuang2020}%
   \BibitemOpen
@@ -407,6 +416,22 @@
   {\bibinfo {title} {Convex Optimization}}}\ (\bibinfo  {publisher} {Cambridge
   University Press},\ \bibinfo {address} {Cambridge},\ \bibinfo {year}
   {2004})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Guichard}\ \emph {et~al.}(2009)\citenamefont
+  {Guichard}, \citenamefont {Nguyen}, \citenamefont {Tessi{\`e}res},
+  \citenamefont {Pyanet}, \citenamefont {Tarchouna},\ and\ \citenamefont
+  {Cao}}]{Guichard2009}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Guichard}}, \bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
+  {Nguyen}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Tessi{\`e}res}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Pyanet}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Tarchouna}},\
+  and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Cao}},\ }\bibfield
+  {title} {\bibinfo {title} {Extended depth-of-field using sharpness transport
+  across color channels},\ }in\ \href {https://doi.org/10.1117/12.805915}
+  {\emph {\bibinfo {booktitle} {Digital Photography V}}},\ \bibinfo {series}
+  {Proc. SPIE}, Vol.\ \bibinfo {volume} {7250}\ (\bibinfo {year} {2009})\ p.\
+  \bibinfo {pages} {72500N}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Overvig}\ \emph {et~al.}(2019)\citenamefont
   {Overvig}, \citenamefont {Shrestha}, \citenamefont {Malek}, \citenamefont
   {Lu}, \citenamefont {Stein}, \citenamefont {Zheng},\ and\ \citenamefont
@@ -471,43 +496,4 @@
   {\bibinfo  {journal} {Arch. Ophthalmol.}\ }\textbf {\bibinfo {volume}
   {109}},\ \bibinfo {pages} {70} (\bibinfo {year} {1991})}\BibitemShut
   {NoStop}%
-\bibitem [{\citenamefont {Hickenbotham}\ \emph {et~al.}(2012)\citenamefont
-  {Hickenbotham}, \citenamefont {Tiruveedhula},\ and\ \citenamefont
-  {Roorda}}]{Hickenbotham2012}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
-  {Hickenbotham}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
-  {Tiruveedhula}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
-  {Roorda}},\ }\bibfield  {title} {\bibinfo {title} {Comparison of spherical
-  aberration and small-pupil profiles in improving depth of focus for
-  presbyopic corrections},\ }\href {https://doi.org/10.1016/j.jcrs.2012.07.028}
-  {\bibfield  {journal} {\bibinfo  {journal} {J. Cataract Refract. Surg.}\
-  }\textbf {\bibinfo {volume} {38}},\ \bibinfo {pages} {2071} (\bibinfo {year}
-  {2012})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Tabernero}\ \emph {et~al.}(2011)\citenamefont
-  {Tabernero}, \citenamefont {Schwarz}, \citenamefont {Fern{\'a}ndez},\ and\
-  \citenamefont {Artal}}]{Tabernero2011}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
-  {Tabernero}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Schwarz}},
-  \bibinfo {author} {\bibfnamefont {E.~J.}\ \bibnamefont {Fern{\'a}ndez}},\
-  and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Artal}},\ }\bibfield
-   {title} {\bibinfo {title} {Binocular visual simulation of a corneal inlay to
-  increase depth of focus},\ }\href {https://doi.org/10.1167/iovs.10-6436}
-  {\bibfield  {journal} {\bibinfo  {journal} {Invest. Ophthalmol. Vis. Sci.}\
-  }\textbf {\bibinfo {volume} {52}},\ \bibinfo {pages} {5273} (\bibinfo {year}
-  {2011})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Kim}\ \emph {et~al.}(2017)\citenamefont {Kim},
-  \citenamefont {Park}, \citenamefont {Park},\ and\ \citenamefont
-  {Chun}}]{Kim2017}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~S.}\ \bibnamefont
-  {Kim}}, \bibinfo {author} {\bibfnamefont {I.~K.}\ \bibnamefont {Park}},
-  \bibinfo {author} {\bibfnamefont {Y.~K.}\ \bibnamefont {Park}},\ and\
-  \bibinfo {author} {\bibfnamefont {Y.~S.}\ \bibnamefont {Chun}},\ }\bibfield
-  {title} {\bibinfo {title} {Comparison of objective and subjective changes
-  induced by multiple-pinhole glasses and single-pinhole glasses},\ }\href
-  {https://doi.org/10.3346/jkms.2017.32.5.850} {\bibfield  {journal} {\bibinfo
-  {journal} {J. Korean Med. Sci.}\ }\textbf {\bibinfo {volume} {32}},\ \bibinfo
-  {pages} {850} (\bibinfo {year} {2017})}\BibitemShut {NoStop}%
 \end{thebibliography}%

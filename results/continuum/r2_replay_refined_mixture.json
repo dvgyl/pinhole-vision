@@ -1,0 +1,10 @@
+{
+  "kind": "refined_mixture",
+  "lower": 0.08638201686074204,
+  "leaves": 4160,
+  "arithmetic": 6.25406935637218e-08,
+  "spatial": 3.5098118955436593e-09,
+  "k_error": 1.8e-05,
+  "barycentric_check": 2.2875174865912093e-14,
+  "max_abs_mass": 11.774274960865823
+}

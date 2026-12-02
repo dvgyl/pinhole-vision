@@ -1,0 +1,10 @@
+{
+  "kind": "refined_shor",
+  "lower": 0.08731197608519067,
+  "leaves": 5548,
+  "arithmetic": 6.13170568432116e-08,
+  "spatial": 3.299440683589338e-09,
+  "k_error": 1.8e-05,
+  "barycentric_check": 2.2875174865912093e-14,
+  "max_abs_mass": 9.656720569958875
+}

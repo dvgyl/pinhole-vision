@@ -1,0 +1,46 @@
+{
+  "frequencies": 73,
+  "depths": 81,
+  "designs": {
+    "poly_80_phase": {
+      "worst": 0.07004886904203886,
+      "freq": 13.666666666666666,
+      "depth": 1.9000000000000001,
+      "quad_check": 4.549003569664922e-07
+    },
+    "poly_80_hybrid": {
+      "worst": 0.0736907636673904,
+      "freq": 14.666666666666666,
+      "depth": 1.25,
+      "quad_check": 2.6870575416115816e-07
+    },
+    "poly_80_native_phase": {
+      "worst": 0.07198953358224361,
+      "freq": 12.5,
+      "depth": 2.75,
+      "quad_check": 2.5559797964258557e-07
+    },
+    "poly_80_native_hybrid": {
+      "worst": 0.07477436143117736,
+      "freq": 16.0,
+      "depth": 3.45,
+      "quad_check": 2.907979667621241e-07
+    },
+    "poly_80_polished_phase": {
+      "worst": 0.07377997663501376,
+      "freq": 16.0,
+      "depth": 3.3000000000000003,
+      "quad_check": 2.527328068768764e-07
+    },
+    "poly_80_polished_hybrid": {
+      "worst": 0.07495794236790625,
+      "freq": 12.0,
+      "depth": 1.55,
+      "quad_check": 2.8703614943226263e-07
+    }
+  },
+  "gradient_errors": [
+    7.985855032810463e-12,
+    4.07186437345608e-13
+  ]
+}

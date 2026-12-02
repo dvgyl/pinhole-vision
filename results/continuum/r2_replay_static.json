@@ -1,0 +1,10 @@
+{
+  "kind": "static",
+  "lower": 0.0798822885854874,
+  "leaves": 2802,
+  "arithmetic": 9.676219539111442e-08,
+  "spatial": 4.6423835366757624e-09,
+  "k_error": 1.8e-05,
+  "barycentric_check": 2.2875174865912093e-14,
+  "max_abs_mass": 11.66889581675252
+}

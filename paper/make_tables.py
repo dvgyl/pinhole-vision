@@ -1,15 +1,20 @@
 """Write numbers_extra.tex and table_summary.tex from the verified result files.
 
 Run: python paper/make_tables.py
-The script reads results/edof_bounds.json and results/aperture_law.json only.
+The script reads results/edof_bounds.json, results/aperture_law.json, and results/continuum/*.json.
 It uses the standard library only. numbers.tex (written by make_figures.py) stays unchanged.
+
+Certified bounds use directed rounding. A lower bound is rounded down and an upper bound is rounded up.
+Thus each printed value stays a true bound.
 """
 import json
 import math
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "results"
+CONTINUUM = RESULTS / "continuum"
 
 
 def lsq_slope(xs, ys):
@@ -23,6 +28,143 @@ def median(values):
     v = sorted(values)
     n = len(v)
     return v[n // 2] if n % 2 else 0.5 * (v[n // 2 - 1] + v[n // 2])
+
+
+def directed(value, places, rounding):
+    """Decimal string of a float or a decimal string, rounded in one fixed direction."""
+    return str(Decimal(str(value)).quantize(Decimal(1).scaleb(-places), rounding=rounding))
+
+
+def down(value, places):
+    return directed(value, places, ROUND_FLOOR)
+
+
+def up(value, places):
+    return directed(value, places, ROUND_CEILING)
+
+
+def continuum_macros(lam_mm, radius_mm):
+    """Macros for the continuum theorems and certificates, from results/continuum/*.json."""
+    read = lambda name: json.loads((CONTINUUM / f"{name}.json").read_text())
+    slit, slit_spans = read("r1_decimal_slit"), {r["span"]: r for r in read("r1_one_dimensional")}
+    disc, extras = read("r1_disc"), read("r1_extras")
+    cert, cutoff = disc["certificate"], extras["high_cutoff"]
+    bands = {(r["D"], r["F"]): r for r in read("r2_separations_replay")}
+    regions = {r["D_max"]: r for r in read("r2_rectangles")}
+    summary = read("r2_results")
+    static, mixture = read("r2_static"), read("r2_refined_mixture")
+    rings = read("r1_mono_validation")
+    fft, radial, poly = read("r2_fft_final_113"), read("r2_continuum_tasks"), read("r1_poly_validation")
+
+    # One dimension, 12 D span: decimal replay of the continuum optima.
+    assert Decimal(slit["phase_upper"]) < Decimal(slit["passive_lower"])
+    slit_ratio = Decimal(str(slit_spans[12]["slit"])) / Decimal(slit["phase_upper"])
+    assert slit_ratio > 1
+
+    # Endpoint theorem witness on the 4 to 16 cycles per degree band.
+    x_edge = lam_mm * 16.0 * 180.0 / math.pi / (2.0 * radius_mm)
+    limit = 1.0 / (2.0 * 16.0 * 180.0 / math.pi * radius_mm * 1e-3 * (1.0 - x_edge))
+    assert abs(limit - disc["positive_limit"]) < 1e-9, "the endpoint limit does not match the closed form"
+    assert Decimal(cert["hybrid_lower"]) > Decimal(cert["phase_upper"])
+    assert extras["rim"]["sufficient_D"] < float(cert["delta"]) < disc["positive_limit"]
+
+    # Bands that end near the diffraction cutoff.
+    wide_f = max(f for _, f in bands)
+    assert bands[(0.5, wide_f)]["ratio"] > 1.0 and bands[(1.0, wide_f)]["ratio"] > 1.0
+    two = regions[2.0]
+    cpd_to_shift = lam_mm * 180.0 / math.pi / radius_mm  # pupil shift over pupil radius, for each cycle per degree
+    eps = 2.0 - two["F_max"] * cpd_to_shift
+    open_overlap = 4.0 / (3.0 * math.pi) * eps**1.5 + 1e-9  # upper bound on every lossless score at F_max
+    practical = [r["upper"] for r in summary["practical_ratio_bounds"]]
+    assert all(r["lower"] < 1.0 < r["upper"] for r in summary["practical_ratio_bounds"])
+
+    # Hierarchy on 4 to 16 cycles per degree at a 4 D span.
+    assert summary["band_cpd"] == [4, 16] and summary["span_D"] == 4
+    mix_lo = summary["physical_lossless_mixture_lower"]
+    static_lo, static_hi = summary["static_absorbing_200_rings"]
+    ring_count = 144
+    shor_lo, shor_ring_hi = summary[f"shor_fixed_{ring_count}_rings"]
+    shor_hi = summary["shor_unrestricted"][1]
+    assert mix_lo == read("r2_replay_refined_mixture")["lower"]
+    assert static_lo == read("r2_replay_static")["lower"] and static_hi == read("r2_static_point")["upper"]
+    assert shor_lo == read("r2_replay_refined_shor")["lower"] == summary["shor_unrestricted"][0]
+    ring_phase = rings[str(ring_count)]["phase"]["heldout"]
+    assert ring_phase < static_lo < static_hi < mix_lo < shor_lo < shor_ring_hi < shor_hi
+
+    # Direct five-wavelength task optimization.
+    wiener_ph, wiener_ab = fft["results"]["selected_wiener_phase"], fft["results"]["selected_wiener_hybrid"]
+    acuity_ph, acuity_ab = fft["results"]["selected_acuity_phase"], fft["results"]["selected_acuity_hybrid"]
+    native, direct = summary["native_256_best_tested"], radial["results"]
+    pairs = [
+        (wiener_ab["wiener"], wiener_ph["wiener"]),
+        (acuity_ab["barten"], acuity_ph["barten"]),
+        (native["wiener"]["hybrid"]["value"], native["wiener"]["phase"]["value"]),
+        (native["acuity"]["hybrid"]["value"], native["acuity"]["phase"]["value"]),
+        (direct["selected_wiener_hybrid"]["mse"], direct["selected_wiener_phase"]["mse"]),
+        (direct["selected_acuity_hybrid"]["barten"], direct["selected_acuity_phase"]["barten"]),
+    ]
+    assert all(absorbing < lossless for absorbing, lossless in pairs), "a task comparison does not favor absorption"
+    signed = poly["designs"]["poly_80_polished_hybrid"]["worst"] / poly["designs"]["poly_80_polished_phase"]["worst"]
+
+    return {
+        "CtmSlitPhaseLo": down(slit["phase_lower"], 5),
+        "CtmSlitPhaseHi": up(slit["phase_upper"], 5),
+        "CtmSlitPassiveLo": down(slit["passive_lower"], 5),
+        "CtmSlitPassiveHi": up(slit["passive_upper"], 5),
+        "CtmSlitRatio": down(slit["ratio_lower"], 2),
+        "CtmSlitSingleRatio": down(slit_ratio, 2),
+        "CtmEndSpan": cert["delta"],
+        "CtmEndLimit": down(disc["positive_limit"], 3),
+        "CtmEndPhaseHi": up(cert["phase_upper"], 5),
+        "CtmEndMaskLo": down(cert["hybrid_lower"], 5),
+        "CtmEndGainPct": down((Decimal(cert["ratio_lower"]) - 1) * 100, 1),
+        "CtmEndRimRadius": cert["radius"],
+        "CtmEndRimPct": f"{(1 - Decimal(cert['radius'])) * 100:.0f}",
+        "CtmEndRimAmp": cert["amplitude"],
+        "CtmEndT": f"{float(cert['T']):.4f}",
+        "CtmRimSufficient": up(extras["rim"]["sufficient_D"], 3),
+        "CtmWideBand": f"{wide_f:g}",
+        "CtmWideHalfD": down(bands[(0.5, wide_f)]["ratio"], 2),
+        "CtmWideOneD": down(bands[(1.0, wide_f)]["ratio"], 2),
+        "CtmWideTwoDBand": f"{two['F_max']:g}",
+        "CtmWideTwoD": down(two["passive_lower"] / open_overlap, 2),
+        "CtmWideFourDShift": f"{cutoff['qmax_over_R']:g}",
+        "CtmWideFourD": down(cutoff["guaranteed_ratio"], 1),
+        "CtmPracticalHiMin": up(min(practical), 2),
+        "CtmPracticalHiMax": up(max(practical), 2),
+        "CtmMixMasks": f"{2 * len(mixture['phases'])}",
+        "CtmMixLo": down(mix_lo, 5),
+        "CtmMixGainPct": down((mix_lo / static_hi - 1.0) * 100.0, 1),
+        "CtmStaticRings": f"{static['n']}",
+        "CtmStaticT": f"{static['T']:.3f}",
+        "CtmStaticLo": down(static_lo, 5),
+        "CtmStaticHi": up(static_hi, 5),
+        "CtmRingPhaseRings": f"{ring_count}",
+        "CtmRingPhaseHi": up(ring_phase, 5),
+        "CtmShorLo": down(shor_lo, 5),
+        "CtmShorRingHi": up(shor_ring_hi, 5),
+        "CtmShorHi": up(shor_hi, 5),
+        "CtmShorWidthPct": up((shor_ring_hi - shor_lo) / shor_lo * 100.0, 2),
+        "TaskGridN": f"{fft['n']}",
+        "TaskGridPad": f"{fft['pad']}",
+        "TaskDepths": f"{len(fft['depths'])}",
+        "TaskWienerPh": f"{wiener_ph['wiener']:.5f}",
+        "TaskWienerAb": f"{wiener_ab['wiener']:.5f}",
+        "TaskWienerT": f"{wiener_ab['T']:.3f}",
+        "TaskWienerGainPct": f"{(1.0 - wiener_ab['wiener'] / wiener_ph['wiener']) * 100.0:.1f}",
+        "TaskAcuityPh": f"{acuity_ph['barten']:+.3f}",
+        "TaskAcuityAb": f"{acuity_ab['barten']:+.3f}",
+        "TaskAcuityT": f"{acuity_ab['T']:.3f}",
+        "TaskNativeWienerPh": f"{native['wiener']['phase']['value']:.5f}",
+        "TaskNativeWienerAb": f"{native['wiener']['hybrid']['value']:.5f}",
+        "TaskNativeAcuityPh": f"{native['acuity']['phase']['value']:+.3f}",
+        "TaskNativeAcuityAb": f"{native['acuity']['hybrid']['value']:+.3f}",
+        "TaskRadialWienerPh": f"{direct['selected_wiener_phase']['mse']:.5f}",
+        "TaskRadialWienerAb": f"{direct['selected_wiener_hybrid']['mse']:.5f}",
+        "TaskRadialAcuityPh": f"{direct['selected_acuity_phase']['barten']:+.3f}",
+        "TaskRadialAcuityAb": f"{direct['selected_acuity_hybrid']['barten']:+.3f}",
+        "TaskSignedGainPct": f"{(signed - 1.0) * 100.0:.2f}",
+    }
 
 
 def main():
@@ -164,9 +306,10 @@ def main():
         "ClinInlayFarRMS": f"{t35['rms_3_to_5']:.3f}",
         "ClinBRatio": f"{b_sets['ao_pupil_2mm'] / law['b']:.2f}",
     }
+    macros.update(continuum_macros(lam_mm, radius_mm))
     lines = [
-        "% Auto-generated by paper/make_tables.py from results/edof_bounds.json and results/aperture_law.json.",
-        "% Do not edit by hand.",
+        "% Auto-generated by paper/make_tables.py from results/edof_bounds.json, results/aperture_law.json,",
+        "% and results/continuum/*.json. Do not edit by hand.",
     ]
     lines += [f"\\newcommand{{\\{name}}}{{{value}}}" for name, value in macros.items()]
     (HERE / "numbers_extra.tex").write_text("\n".join(lines) + "\n")

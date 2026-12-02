@@ -1,0 +1,18 @@
+{
+  "grid_min": 0.07755732845890326,
+  "quadrature_allowance": 0.00016307452912201758,
+  "interpolation_allowance": 0.000593434682085831,
+  "arithmetic_allowance": 1e-08,
+  "lower": 0.0768008092476954,
+  "integer_pair_weights": [
+    15239946,
+    10800817,
+    23115449,
+    2698188,
+    18280057,
+    6969558,
+    13899837,
+    8996148
+  ],
+  "denominator": 100000000
+}

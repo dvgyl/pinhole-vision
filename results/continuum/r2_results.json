@@ -1,0 +1,283 @@
+{
+  "band_cpd": [
+    4,
+    16
+  ],
+  "span_D": 4,
+  "wavelength_nm": 555,
+  "shor_unrestricted": [
+    0.08731197608519067,
+    0.09927840637037502
+  ],
+  "shor_fixed_144_rings": [
+    0.08731197608519067,
+    0.08815455126144521
+  ],
+  "physical_lossless_mixture_lower": 0.08638201686074204,
+  "static_absorbing_200_rings": [
+    0.0798822885854874,
+    0.07997476469313006
+  ],
+  "static_upper_witness": {
+    "f_cpd": 8.73,
+    "M_D": 1.295
+  },
+  "separation_points": [
+    {
+      "D": 0.5,
+      "F": 9,
+      "upper": 0.6769777379156202,
+      "lower": 0.6776646987345912,
+      "ratio": 1.0010147465426058
+    },
+    {
+      "D": 0.5,
+      "F": 10,
+      "upper": 0.6271044748184857,
+      "lower": 0.6277700067214131,
+      "ratio": 1.0010612775536645
+    },
+    {
+      "D": 1.0,
+      "F": 4.5,
+      "upper": 0.6925863734711748,
+      "lower": 0.69313760933711,
+      "ratio": 1.0007959091992706
+    },
+    {
+      "D": 0.5,
+      "F": 110,
+      "upper": 0.03144349221906011,
+      "lower": 0.03629493539442033,
+      "ratio": 1.1542908510785397
+    },
+    {
+      "D": 0.5,
+      "F": 120,
+      "upper": 0.010489477515581554,
+      "lower": 0.021509569786644964,
+      "ratio": 2.05058543237198
+    },
+    {
+      "D": 1.0,
+      "F": 120,
+      "upper": 0.0075997396999751944,
+      "lower": 0.013292363146198157,
+      "ratio": 1.7490550559569222
+    }
+  ],
+  "separation_regions": [
+    {
+      "D_min": 0,
+      "D_max": 0.5,
+      "F_min": 117.178,
+      "F_max": 120,
+      "passive_lower": 0.021504588933855026,
+      "open_upper_at_F_min": 0.02150231266872091
+    },
+    {
+      "D_min": 0,
+      "D_max": 1.0,
+      "F_min": 119.542,
+      "F_max": 120,
+      "passive_lower": 0.013287384074766035,
+      "open_upper_at_F_min": 0.013286978620657572
+    },
+    {
+      "D_min": 0,
+      "D_max": 2.0,
+      "F_min": 125.087,
+      "F_max": 125.5,
+      "passive_lower": 0.0005013289065145873,
+      "open_upper_at_F_min": 0.0005009942515266345
+    }
+  ],
+  "lower_frequency_two_dioptres": {
+    "D": 2.0,
+    "F": 2.2,
+    "r": "0.9897",
+    "a": "0.7294",
+    "upper": "0.7107024035622596299454257889517989521254637415273921735",
+    "lower": "0.7110400483025738123737320797625631740991721059380130469",
+    "ratio": "1.000475085969347792914369162288271622358002565682083430",
+    "T": "0.9904093493516476"
+  },
+  "practical_ratio_bounds": [
+    {
+      "F": 30,
+      "D": 0.5,
+      "upper": 1.2843873407145059,
+      "lower": 0.5758176175096694
+    },
+    {
+      "F": 50,
+      "D": 0.5,
+      "upper": 1.473888630976369,
+      "lower": 0.5171424621434796
+    },
+    {
+      "F": 30,
+      "D": 1.0,
+      "upper": 1.5735644432693427,
+      "lower": 0.49108323899681894
+    },
+    {
+      "F": 50,
+      "D": 1.0,
+      "upper": 1.6622260644722124,
+      "lower": 0.4468781943588686
+    },
+    {
+      "F": 30,
+      "D": 2.0,
+      "upper": 1.7561880444538742,
+      "lower": 0.3731739887871807
+    },
+    {
+      "F": 50,
+      "D": 2.0,
+      "upper": 1.9539703705044524,
+      "lower": 0.30443963258943224
+    }
+  ],
+  "task_sources": {
+    "wiener": {
+      "phase": "task_wiener_72",
+      "hybrid": "task_wiener_72"
+    },
+    "acuity": {
+      "phase": "task_acuity_64_restart",
+      "hybrid": "task_acuity_64_restart"
+    }
+  },
+  "fft_113_depths": {
+    "selected_wiener_phase": {
+      "T": 1.0,
+      "wiener": 0.014893310245560756,
+      "barten": 0.1219395822529959
+    },
+    "selected_wiener_hybrid": {
+      "T": 0.8337361868344301,
+      "wiener": 0.01439910279971718,
+      "barten": 0.11310998745818437
+    },
+    "selected_acuity_phase": {
+      "T": 1.0,
+      "wiener": 0.17967336721244068,
+      "barten": 0.04926638021840675
+    },
+    "selected_acuity_hybrid": {
+      "T": 0.29641410680307423,
+      "wiener": 0.2092770666433319,
+      "barten": 0.02138630020415503
+    }
+  },
+  "exact_native_fft": {
+    "selected_wiener_phase": {
+      "T": 1.0,
+      "wiener": 0.01606545662260363,
+      "barten": 0.11989831301975863
+    },
+    "selected_wiener_hybrid": {
+      "T": 0.8354653595710436,
+      "wiener": 0.014851751928939564,
+      "barten": 0.11377535968367242
+    },
+    "selected_acuity_phase": {
+      "T": 1.0,
+      "wiener": 0.1710896570473001,
+      "barten": 1.1140740962309748
+    },
+    "selected_acuity_hybrid": {
+      "T": 0.29600127559181577,
+      "wiener": 0.20860674657837427,
+      "barten": 0.02106813871263423
+    }
+  },
+  "continuum_task_validation": {
+    "selected_wiener_phase": {
+      "T": 1.0,
+      "barten": 0.12026357155395166,
+      "mse": 0.014500605405050753,
+      "worst_barten_M": 0.2,
+      "worst_mse_M": 3.5500000000000003
+    },
+    "selected_wiener_hybrid": {
+      "T": 0.8338099197930764,
+      "barten": 0.11313487513585024,
+      "mse": 0.013932953908962252,
+      "worst_barten_M": 1.8250000000000002,
+      "worst_mse_M": 3.5
+    },
+    "selected_acuity_phase": {
+      "T": 1.0,
+      "barten": 0.04531657116994637,
+      "mse": 0.17393049261025947,
+      "worst_barten_M": 1.0250000000000001,
+      "worst_mse_M": 4.0
+    },
+    "selected_acuity_hybrid": {
+      "T": 0.29645617655458373,
+      "barten": 0.020066790192705776,
+      "mse": 0.20688440036185787,
+      "worst_barten_M": 2.15,
+      "worst_mse_M": 3.4250000000000003
+    },
+    "task_acuity_64_phase": {
+      "T": 1.0,
+      "barten": 0.17503373134630532,
+      "mse": 0.26550999752896953,
+      "worst_barten_M": 0.8,
+      "worst_mse_M": 0.0
+    },
+    "task_acuity_64_hybrid": {
+      "T": 0.3247864275492706,
+      "barten": 0.020845980655260016,
+      "mse": 0.2783307571351726,
+      "worst_barten_M": 1.5,
+      "worst_mse_M": 2.225
+    },
+    "task_barten_40_phase": {
+      "T": 1.0,
+      "barten": 0.08407592274106435,
+      "mse": 0.11329642512114842,
+      "worst_barten_M": 3.725,
+      "worst_mse_M": 2.0
+    },
+    "task_barten_40_hybrid": {
+      "T": 0.3489940784823725,
+      "barten": 0.0342330568464504,
+      "mse": 0.25711349491750635,
+      "worst_barten_M": 0.925,
+      "worst_mse_M": 2.275
+    }
+  },
+  "unresolved": [
+    "Global ordering of static absorption and lossless time mixtures on the original 4 D band.",
+    "The unrestricted Shor optimum to one percent.",
+    "Separation at 30 or 50 cpd for the tested 0.5, 1 and 2 D spans.",
+    "Global optima of the five-wavelength end-to-end objectives."
+  ],
+  "native_256_best_tested": {
+    "acuity": {
+      "phase": {
+        "source": "task_acuity_64_phase",
+        "value": 0.05163614978447425
+      },
+      "hybrid": {
+        "source": "task_acuity_64_restart_hybrid",
+        "value": 0.02106813871263423
+      }
+    },
+    "wiener": {
+      "phase": {
+        "source": "task_wiener_72_phase",
+        "value": 0.01606545662260363
+      },
+      "hybrid": {
+        "source": "task_wiener_72_hybrid",
+        "value": 0.014851751928939564
+      }
+    }
+  }
+}
